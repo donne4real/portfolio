@@ -1,6 +1,6 @@
 # Project Index — Everything We've Built Together
 
-*Reconstructed 23 Oct 2026 from session history, the filesystem, git remotes, and project docs. Updated 10 Nov 2026.*
+*Reconstructed 23 Oct 2026 from session history, the filesystem, git remotes, and project docs. Updated 5 Dec 2026.*
 *All paths are absolute on this machine (Windows).*
 *Author location: **Virginia, USA** — working remotely. (Corrected 10 Nov 2026; earlier drafts said Nigeria.)*
 
@@ -13,7 +13,7 @@
 | 1 | **Portfolio hub** | Public presence | `leye-ajibola.netlify.app` | Live — 12 demos, auto-deploy |
 | 2 | **Project Aso Oke** | ML/AI (flagship) | `OneDrive\Documents\aso-oke-project\` | Active — target ship **13 Dec 2026** |
 | 3 | **Master Development Plan** | Career governance | `OneDrive\Documents\Development PLan\` | Live: `Q4-2026-MASTER-PLAN.md` (v9) |
-| 4 | **Powerball Predictor** | Lottery / Python+Flask+JS | `donne4real/powerball-predictor` | Live: powerball-predictor.netlify.app |
+| 4 | **Powerball Predictor** | Lottery / Python+Flask+JS | `Vibe Coding\Gemini\powerball-predictor\` (`donne4real/powerball-predictor`) | Live: powerball-predictor.netlify.app |
 | 5 | **MarketSage** | Finance / Streamlit | `Documents\VibeCoding\MiniMax\MarketSage\` | Complete |
 | 6 | **NGX Tracker** | Finance / web | `ZCodeProject\gx-tracker\` | Live: ngx-tracker.pages.dev |
 | 7 | **Exam Prep NG** | EdTech | `Vibe Coding\Minimax\exam-prep-ng\` | Built, large data pipeline |
@@ -46,7 +46,7 @@ Static HTML/CSS/JS, no build step, no framework. Content lives in one file (`ass
 
 **Netlify → Cloudflare migration (in progress):** "Word Up Bible Reader" and "Bible in African Languages" are the *same app*, deployed twice — the Cloudflare Worker at `bible-app.leyesapps.workers.dev` and a Netlify mirror at `bibleinafricanlanguages.netlify.app`. Cloudflare is the destination. The store landing page was therefore also published to Cloudflare Pages at `https://wordupbibleapp.pages.dev` (project `wordupbibleapp`), and the Netlify copy at `wordupbibleapp.netlify.app` was left live so the Play listing's website link never breaks while the listing is repointed. The Netlify mirror of the app itself is no longer featured in the portfolio.
 
-**Powerball Predictor** — the Python Flask app at `C:\Users\Public\powerball-predictor\` is now published as `donne4real/powerball-predictor` with two implementations: `python/` (original Flask + CLI) and `web/` (a faithful JavaScript port of the same engine, browser-only, no backend). The port was **verified by running both engines against the same 296-draw dataset and diffing every output** — frequency maps, hot/cold rankings, due-number ordering, pair counts, averages and the date span all match exactly.
+**Powerball Predictor** — the Python Flask app at `C:\Users\leyea\OneDrive\Documents\Vibe Coding\Gemini\powerball-predictor\` (moved from `C:\Users\Public\powerball-predictor\` on 16 Nov 2026) is now published as `donne4real/powerball-predictor` with two implementations: `python/` (original Flask + CLI) and `web/` (a faithful JavaScript port of the same engine, browser-only, no backend). The port was **verified by running both engines against the same 296-draw dataset and diffing every output** — frequency maps, hot/cold rankings, due-number ordering, pair counts, averages and the date span all match exactly.
 
 **Caching note:** assets are hand-edited with no content hashing, so `index.html` references them with a `?v=` version string that must be bumped on CSS/JS edits. `netlify.toml` also sets `max-age=0, must-revalidate` as a second line of defence.
 
@@ -175,7 +175,7 @@ Definition: "50 users" = **≥50 unique users who completed at least one transla
 - `WEEKLY_TASKS_2026-08-23_Aug23-29.md`, `WEEKLY_TASKS_2026-08-30_Aug30-Sep5.md`
 
 ### Original (June)
-`C:\Users\Public\powerball-predictor\Master_Development_Plan_2026.md` (5.5 KB) + `.html` (620.9 KB) — **6 Jun 2026, the original 7-month Jun–Dec edition** that the whole plan lineage descends from.
+`C:\Users\leyea\OneDrive\Documents\Vibe Coding\Gemini\powerball-predictor\Master_Development_Plan_2026.md` (5.5 KB) + `.html` (620.9 KB) — **6 Jun 2026, the original 7-month Jun–Dec edition** that the whole plan lineage descends from.
 
 ### Priority hierarchy (user-confirmed 9 Sep 2026, unchanged since)
 1. **Project Aso Oke** — ships first, always
@@ -203,7 +203,7 @@ Project Day 54 / Week 7. STT gate outcome: Whisper model = do-not-ship; re-gate 
 
 ## 3. Powerball Predictor — lottery prediction engine (Python + Flask)
 
-**Path:** `C:\Users\Public\powerball-predictor\` ← *note: `C:\Users\Public\`, not OneDrive*
+**Path:** `C:\Users\leyea\OneDrive\Documents\Vibe Coding\Gemini\powerball-predictor\` *(moved from `C:\Users\Public\powerball-predictor\` on 16 Nov 2026)*
 **Built:** 6 Jun 2026 · **Status: complete, still on disk and runnable**
 
 ### Structure
@@ -509,7 +509,45 @@ Sessions: Databricks Customer Academy passkey (14 Oct), restart VS Code kernel i
 
 ---
 
-## 23. One-off household / utility tasks (not projects)
+## 23. Catalyst Radar — news & SEC filings event system (design locked)
+
+**Path:** `OneDrive\Documents\catalyst-radar\` · **GitHub:** `donne4real/catalyst-radar` (public, **not built yet**)
+**Design:** `catalyst-radar\DESIGN.md` (19.1 KB, 5 Dec 2026) — decision record D1–D9, module layout, extraction contract, evaluation design, build order, risk register
+**Status:** design locked 5 Dec 2026 · repo created with the design as its first commit (`5f111af`) · **build starts after Project Aso Oke ships 13 Dec 2026**
+
+Reads the previous day's financial news and SEC filings, works out what happened and which company it affects, then checks on a backtest whether the stocks it flagged actually moved.
+
+### Locked decisions
+| # | Decision | Value |
+|---|---|---|
+| D1 | Goal | Public portfolio project (job-facing) |
+| D2 | Channels | GDELT DOC 2.0 news + SEC EDGAR filings |
+| D3 | Evaluation | Backtest harness with a train/report split |
+| D4 | Universe | S&P 100 |
+| D5 | History | Free sources only — news ~3 months and growing, filings 2+ years |
+| D6 | Extraction | Two LLMs, one schema, compared head-to-head |
+| D7–D9 | Repo / path / effort | `donne4real/catalyst-radar` · `OneDrive\Documents\catalyst-radar\` · ≤3 hrs/wk |
+
+### Key design points
+- **The SEC already classifies the event.** 8-K item codes (1.01 material agreement, 2.02 results, 5.02 management change) mean the filings channel needs **no LLM for classification** — only for interpretation. Roughly halves LLM spend on that channel.
+- **Two deterministic guards** stop hallucination without trusting the model's own confidence: a ticker must exist in the S&P 100 whitelist, and any quoted sentence must appear **verbatim** in the source text.
+- **The evaluation harness is the deliverable, not the dashboard.** Baselines B0–B3 (random / all-mentioned / VADER headline sentiment / buy-and-hold SPY), a noise band so 0.3% moves count as misses, and a train/report split so weights are never tuned on the months they are measured on.
+- **Honest reporting is committed** — if the system does not beat naive sentiment, that gets published too, matching the Aso Oke precedent.
+
+### Build order — 12–14 sessions at ≤3 hrs/wk
+M0 repo skeleton → M1 EDGAR ingestion → M2 price join → M3 GDELT + dedupe → M4 extraction contract + extractor A → M5 extractor B + A/B ablation → M6 scoring + backtest → M7 baselines + metrics → M8 dashboard + cron → M9 README/results/hub card.
+**M0–M3 need no LLM and no Aso Oke freeze** — and they are the time-sensitive ones, because GDELT's news history decays permanently and cannot be recovered later.
+
+### Data sources — all free, no API key
+GDELT DOC 2.0 (headlines, no body, ~3-month window) · GDELT Context 2.0 (matched sentence, 72 h) · `data.sec.gov` submissions (needs a `User-Agent` with a contact, <10 req/s) · `efts.sec.gov` full-text search (2001+) · `company_tickers.json` · yfinance daily bars.
+*Both APIs one would naturally reach for are premium-gated: Finnhub `/news-sentiment` and Alpha Vantage `NEWS_SENTIMENT`.*
+
+### Not yet public
+No hub card, no live URL, no dashboard. The hub card (`status: "soon"`) goes live only when the dashboard is deployed, per `portfolio-ops\README.md` §3.
+
+---
+
+## 24. One-off household / utility tasks (not projects)
 
 - Wayfair review (12 Oct 2026)
 - ecobee thermostat recommended settings (5 Oct 2026)
@@ -543,6 +581,7 @@ Sessions: Databricks Customer Academy passkey (14 Oct), restart VS Code kernel i
 | 1 Oct | `Q4-2026-MASTER-PLAN.md` v9 becomes the live plan |
 | 23 Oct | Story of Lee & Kemi; this index |
 | 9 Nov | Bible app renamed "Bible in African Languages"; Google Play listing verified (50+ downloads, Everyone, no reviews yet — the earlier "4.6★" was a mis-parse of Play's similar-apps carousel and was removed); store landing page deployed to Netlify `wordupbibleapp` **and** Cloudflare Pages `wordupbibleapp`; hub + profile README updated; **DocSummarization dropped** from the portfolio |
+| 5 Dec | **Catalyst Radar designed and registered** — news + SEC filings event system for the S&P 100, with a backtest harness and a two-LLM extraction ablation. Design locked in `OneDrive\Documents\catalyst-radar\DESIGN.md`; public repo `donne4real/catalyst-radar` created with the design as its first commit (`5f111af`). **Nothing built** — build starts after Aso Oke ships 13 Dec 2026 |
 
 ---
 
@@ -565,6 +604,7 @@ ETFAnalyzer                  —
 MutualFundAnalyzer           —
 stock-market-analyzer        —
 aso-oke                      Target: 13 Dec 2026
+catalyst-radar               not built yet — design in repo
 portfolio                    leye-ajibola.netlify.app
 powerball-predictor          powerball-predictor.netlify.app
 donne4real (profile)         github.com/donne4real

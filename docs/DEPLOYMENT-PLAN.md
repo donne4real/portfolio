@@ -1,6 +1,6 @@
 # Deployment Plan — Leye Ajibola Portfolio
 
-**Created:** 23 Oct 2026 · **Updated:** 9 Nov 2026 · **Status:** live and operational
+**Created:** 23 Oct 2026 · **Updated:** 5 Dec 2026 · **Status:** live and operational (Cloudflare migration complete — `leyeajibola.com` + `*.leyesapps.com`)
 
 ---
 
@@ -21,7 +21,7 @@ own URL even if the hub goes down.
 
 ```
                       ┌──────────────────────────┐
-                      │  github.com/donne4real   │  ← 27 repos
+                      │  github.com/donne4real   │  ← 30 public repos
                       │  (profile README)        │
                       └────────────┬─────────────┘
                                    │ links
@@ -83,25 +83,27 @@ assets/js/main.js     rendering + interactions
 
 ---
 
-## The fleet — live URLs (all verified 200 on 9 Nov 2026)
+## The fleet — live URLs (all verified 200 on 23 Nov 2026)
 
 | # | Project | Host | URL | Repo |
 |---|---|---|---|---|
-| 1 | Portfolio hub | Netlify | https://leye-ajibola.netlify.app | `donne4real/portfolio` |
-| 2 | Bible in African Languages (primary) | Cloudflare Workers | https://bible-app.leyesapps.workers.dev | `donne4real/bible-app` |
+| 1 | Portfolio hub | Cloudflare Pages | https://leyeajibola.com | `donne4real/portfolio` |
+| 2 | Bible in African Languages (primary) | Cloudflare Workers | https://bible.leyesapps.com *(also `bible-app.leyesapps.workers.dev`)* | `donne4real/bible-app` |
 | 3 | Bible in African Languages — Google Play | Google Play | https://play.google.com/store/apps/details?id=com.wordupafrica.biblereader | `donne4real/bible-app` |
-| 4 | Bible in African Languages — store page | Cloudflare Pages | https://wordupbibleapp.pages.dev | *(landing page)* |
-| 5 | Bible Verse Detector | Netlify | https://bible-verse-detector.netlify.app | `donne4real/bible-verse-detector` |
-| 6 | NGX Tracker | Cloudflare Pages | https://ngx-tracker.pages.dev | `donne4real/ngx-tracker` |
-| 7 | Cert Mastery | Netlify | https://cert-mastery.netlify.app | `donne4real/cert-mastery` |
-| 8 | Cert Mastery (mirror) | Netlify | https://certification-mastery.netlify.app | `donne4real/cert-mastery` |
-| 9 | Powerball Predictor | Netlify | https://powerball-predictor.netlify.app | `donne4real/powerball-predictor` |
-| 10 | Exam Prep NG | GitHub Pages | https://donne4real.github.io/exam-prep-ng/ | `donne4real/exam-prep-ng` |
-| 11 | PocketOffice | GitHub Pages | https://donne4real.github.io/PocketOffice/ | `donne4real/PocketOffice` |
-| 12 | Vocabulary App | Netlify | https://build-my-vocab.netlify.app | `donne4real/vocabulary_app` |
-| 13 | Nia The Investigator | Netlify | https://niatheinvestigator.netlify.app | *(no repo)* |
-| 14 | Bible in African Languages (legacy mirror) | Netlify | https://bibleinafricanlanguages.netlify.app | `donne4real/bible-app` — *retiring, not featured* |
-| 15 | Bible in African Languages — store page (legacy) | Netlify | https://wordupbibleapp.netlify.app | *(landing page)* — *stays live: the Play listing links here* |
+| 4 | Bible in African Languages — store page | Cloudflare Pages | https://wordup.leyesapps.com | *(landing page)* |
+| 5 | Bible Verse Detector | Cloudflare Pages | https://verses.leyesapps.com | `donne4real/bible-verse-detector-web` |
+| 6 | Sermon Listener | Cloudflare Workers | https://sermons.leyesapps.com | `donne4real/sermon-listener` |
+| 7 | NGX Tracker | Cloudflare Pages | https://ngx.leyesapps.com | `donne4real/ngx-tracker` |
+| 8 | MarketSage Unified | Cloudflare 301 → Streamlit Cloud | https://marketsage.leyesapps.com *(redirects to `https://marketsage.streamlit.app/`)* | `donne4real/MarketSage-Unified` |
+| 9 | Naija News Digest | Cloudflare Pages | https://news.leyesapps.com | `donne4real/naija-news` |
+| 10 | Cert Mastery | Cloudflare Pages | https://certs.leyesapps.com | `donne4real/cert-mastery` |
+| 11 | Powerball Predictor | Cloudflare Pages | https://powerball.leyesapps.com | `donne4real/powerball-predictor` |
+| 12 | Exam Prep NG | GitHub Pages | https://donne4real.github.io/exam-prep-ng/ | `donne4real/exam-prep-ng` |
+| 13 | PocketOffice | GitHub Pages | https://donne4real.github.io/PocketOffice/ | `donne4real/PocketOffice` |
+| 14 | Vocabulary App | Cloudflare Pages | https://vocab.leyesapps.com | `donne4real/vocabulary_app` |
+| 15 | Daily Plan Cockpit | Cloudflare Pages | https://plan.leyesapps.com | `donne4real/daily-plan` |
+| 16 | Nia The Investigator | Cloudflare Pages | https://nia.leyesapps.com | *(no repo)* |
+| 17 | Custody Calendar *(private)* | Cloudflare Pages | https://calendar.leyesapps.com | *(local)* |
 
 **All 15 verified HTTP 200 on 9 Nov 2026.**
 
@@ -122,7 +124,7 @@ The repo stays public; it is just no longer a featured project.
 | Visibility | Repos |
 |---|---|
 | **Public, featured** | portfolio, donne4real (profile), aso-oke, bible-app, bible-verse-detector, bible-verse-detector-web, cert-mastery, datainsight, exam-prep-ng, MarketSage-Analyzer, CombinedMarketAnalyzer, ETFAnalyzer, MutualFundAnalyzer, 100BaggerScreener, stock-market-analyzer, wagner_stock_screener, stock_screener, ngx-tracker, PocketOffice, vocabulary_app, sermon-listener, ds4a_work, Amazon-Bedrock-Summarization-Long-Document-POC |
-| **Public, not featured** | daily-plan, tappers-apprentice, DocSummarization — dropped from the hub and profile README on request; repos stay public |
+| **Public, not featured** | daily-plan, tappers-apprentice, DocSummarization — dropped from the hub and profile README on request; repos stay public. **catalyst-radar** — created 5 Dec 2026 with its design doc as the only commit; nothing is built yet, so it gets no hub card until the dashboard ships |
 | **Private (kept)** | stage_local_llm, qwen2.5-1.5b-model, data_insights |
 | **Deleted 23 Oct 2026** | ars, report_analyzer *(audit-report workstream — deleted after `delete_repo` scope was granted; local backup kept)* |
 
@@ -212,6 +214,7 @@ step, and the workflow file is visible in the repo — which is itself a portfol
 | 14 | **Version the store landing page** | Same as #11 — source should live in a repo, not only in the session workspace | 20 min |
 | 15 | ⚠️ **`ngx-tracker` is behind Cloudflare Access** | The hub and the profile README link to `https://ngx-tracker.pages.dev`, but anonymous visitors get a **"Sign in — Cloudflare Access"** wall instead of the app. It still returns HTTP 200, so a plain link check will not catch it. Left as-is on 9 Nov 2026 because the app is a private work in progress — **before you apply, either remove the link from the hub and profile or open the app up** | 5 min |
 | 16 | ⚠️ **`donne4real/aso-oke` is an empty repo** | The flagship card's "Repository" link lands on a repo with only `.gitattributes` and one 132-byte LFS pointer — no README, no code. The finished README draft (`CAREER-ASSETS.md` Section 1), the whitepaper and both field reports are written but unpublished, and the project folder is not a git repo. A recruiter clicking the strongest card on the site currently finds nothing | 1 hr |
+| 17 | **Build Catalyst Radar** | Public repo `donne4real/catalyst-radar` exists (created 5 Dec 2026, commit `5f111af`) but holds only its design doc — **nothing is built**. News + SEC filings event system for the S&P 100, with a backtest harness and a two-LLM extraction ablation. Starts after Aso Oke ships 13 Dec 2026. M0–M3 (repo, EDGAR ingestion, price join, GDELT) need no LLM and no Aso Oke freeze, and are time-sensitive because GDELT's 3-month news window decays permanently. Design: `OneDrive\Documents\catalyst-radar\DESIGN.md` | 12–14 sessions |
 
 ---
 
@@ -302,6 +305,19 @@ catches that — it is the check that would have flagged `ngx-tracker` on 9 Nov 
 
 ## Related documents
 
-- `PROJECT-INDEX.md` — the full project inventory (23 projects, paths, live URLs, git remotes)
+- `PROJECT-INDEX.md` — the full project inventory (24 sections, paths, live URLs, git remotes)
+- `OneDrive\Documents\catalyst-radar\DESIGN.md` — design and decision record for Catalyst Radar (5 Dec 2026, pre-build)
 - `CAREER-ASSETS.md` (in `aso-oke-project\`) — résumé bullets, talk outline, interview Q&A
 - `RESUME-AND-PRESENTATION.md` (in `aso-oke-project\superseded\`) — the Aso Oke résumé kit
+
+---
+
+## Next Session Handoff (Saved 23 Nov 2026)
+
+All 14 custom domains on `leyeajibola.com` and `*.leyesapps.com` are live and verified `HTTP 200` on Cloudflare. **Resume here tomorrow before deleting Netlify:**
+
+1. **Google Play Console:** Update Bible App website from `https://wordupbibleapp.netlify.app/` → `https://wordup.leyesapps.com/` (or `https://bible.leyesapps.com/`).
+2. ~~**Swap GitHub Actions deploy workflows (`netlify-cli` → `cloudflare/wrangler-action@v3`)**~~ — **DONE 24 Nov 2026** across all 6 repos (`portfolio`, `cert-mastery`, `powerball-predictor`, `daily-plan`, `bible-verse-detector-web`, `vocabulary_app`) and legacy `NETLIFY_AUTH_TOKEN`/`NETLIFY_SITE_ID` secrets deleted.
+3. ~~**301 redirect bridges & Netlify teardown**~~ — **DONE 24 Nov 2026**: deployed verified `301!` redirects on `leye-ajibola.netlify.app` → `https://leyeajibola.com/` and `wordupbibleapp.netlify.app` → `https://wordup.leyesapps.com/`; deleted all 12 migrated/duplicate Netlify sites; left `second-grade-prep` and `the-fox-race` untouched on Netlify for now.
+4. **Optional Cloudflare polish:** Cloudflare Access on `ngx.leyesapps.com` / `calendar.leyesapps.com`, `marketsage.leyesapps.com` → `https://marketsage.streamlit.app/` 301 redirect rule, and Email Routing (`hello@leyeajibola.com`, `support@leyesapps.com`).
+5. **Catalyst Radar build starts 13 Dec 2026**, once Aso Oke has shipped. The public repo `donne4real/catalyst-radar` already exists with its design doc as the first commit — it is *not* an empty repo like `aso-oke` was, and it gets no hub card until the dashboard is actually deployed. Full spec: `OneDrive\Documents\catalyst-radar\DESIGN.md`.
