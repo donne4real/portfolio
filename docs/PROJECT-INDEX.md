@@ -511,7 +511,7 @@ Sessions: Databricks Customer Academy passkey (14 Oct), restart VS Code kernel i
 
 ## 23. Catalyst Radar — news & SEC filings event system (design locked)
 
-**Path:** `OneDrive\Documents\catalyst-radar\` · **GitHub:** `donne4real/catalyst-radar` (public, **not built yet**)
+**Path:** `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\` · **GitHub:** `donne4real/catalyst-radar` (public, **not built yet**)
 **Design:** `catalyst-radar\DESIGN.md` (19.1 KB, 5 Dec 2026) — decision record D1–D9, module layout, extraction contract, evaluation design, build order, risk register
 **Status:** design locked 5 Dec 2026 · repo created with the design as its first commit (`5f111af`) · **build starts after Project Aso Oke ships 13 Dec 2026**
 
@@ -526,7 +526,7 @@ Reads the previous day's financial news and SEC filings, works out what happened
 | D4 | Universe | S&P 100 |
 | D5 | History | Free sources only — news ~3 months and growing, filings 2+ years |
 | D6 | Extraction | Two LLMs, one schema, compared head-to-head |
-| D7–D9 | Repo / path / effort | `donne4real/catalyst-radar` · `OneDrive\Documents\catalyst-radar\` · ≤3 hrs/wk |
+| D7–D9 | Repo / path / effort | `donne4real/catalyst-radar` · `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\` · ≤3 hrs/wk |
 
 ### Key design points
 - **The SEC already classifies the event.** 8-K item codes (1.01 material agreement, 2.02 results, 5.02 management change) mean the filings channel needs **no LLM for classification** — only for interpretation. Roughly halves LLM spend on that channel.
@@ -581,7 +581,7 @@ No hub card, no live URL, no dashboard. The hub card (`status: "soon"`) goes liv
 | 1 Oct | `Q4-2026-MASTER-PLAN.md` v9 becomes the live plan |
 | 23 Oct | Story of Lee & Kemi; this index |
 | 9 Nov | Bible app renamed "Bible in African Languages"; Google Play listing verified (50+ downloads, Everyone, no reviews yet — the earlier "4.6★" was a mis-parse of Play's similar-apps carousel and was removed); store landing page deployed to Netlify `wordupbibleapp` **and** Cloudflare Pages `wordupbibleapp`; hub + profile README updated; **DocSummarization dropped** from the portfolio |
-| 5 Dec | **Catalyst Radar designed and registered** — news + SEC filings event system for the S&P 100, with a backtest harness and a two-LLM extraction ablation. Design locked in `OneDrive\Documents\catalyst-radar\DESIGN.md`; public repo `donne4real/catalyst-radar` created with the design as its first commit (`5f111af`). **Nothing built** — build starts after Aso Oke ships 13 Dec 2026 |
+| 5 Dec | **Catalyst Radar designed and registered** — news + SEC filings event system for the S&P 100, with a backtest harness and a two-LLM extraction ablation. Design locked in `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\DESIGN.md`; public repo `donne4real/catalyst-radar` created with the design as its first commit (`5f111af`). **Nothing built** — build starts after Aso Oke ships 13 Dec 2026 |
 
 ---
 
