@@ -26,34 +26,40 @@ own URL even if the hub goes down.
                       └────────────┬─────────────┘
                                    │ links
                       ┌────────────▼─────────────┐
-                      │  leye-ajibola.netlify.app│  ← portfolio hub
+                      │  leyeajibola.com         │  ← portfolio hub
                       │  (donne4real/portfolio)  │
                       └────────────┬─────────────┘
                                    │ links to live demos
      ┌──────────────┬──────────────┼──────────────┬──────────────┐
      ▼              ▼              ▼              ▼              ▼
- Cloudflare       Netlify       GitHub Pages   Netlify        Netlify
- Workers/Pages    (static)      (static)       (static)       (static)
+ Cloudflare       Cloudflare     GitHub Pages   Cloudflare     Cloudflare
+ Workers/Pages    Pages (static) (static)       Pages (static) Pages (static)
 ```
 
 ### Host selection rule
 
+**Policy (5 Dec 2026): Cloudflare only, for every new deployment.** Netlify is legacy — it holds
+four leftover sites and nothing new goes there. The Netlify → Cloudflare migration completed
+24 Nov 2026 and all eight deploy repos now use `cloudflare/wrangler-action@v3` with zero
+`NETLIFY_*` secrets remaining.
+
 | Project type | Host | Why |
 |---|---|---|
-| Static site / PWA | **Netlify** | Already authenticated, 1-command deploy, `_headers` support |
-| Static site / PWA | **GitHub Pages** | Lives with the repo, no third-party dashboard |
+| Static site / PWA | **Cloudflare Pages** | Free, global CDN, `_headers` + `_redirects` for headers and 301s, no third-party dashboard beyond Cloudflare |
 | React / TS edge app | **Cloudflare Workers / Pages** | Free edge runtime, great for offline-first PWAs |
 | Streamlit / Python app | **Streamlit Community Cloud** | Free, purpose-built, handles the Python runtime |
 | Flask app | **Render / Railway** | Free tier with a real Python runtime |
 | Model / notebook artifact | **Hugging Face Spaces** | Ships with the model, where people look for it |
+| Static site / PWA (legacy only) | ~~Netlify~~ | **Not for new work.** Only for the four leftover sites listed under *Remaining Netlify sites* |
 
 ---
 
 ## The hub
 
 **Repo:** `donne4real/portfolio` (public)
-**Live:** https://leye-ajibola.netlify.app
-**Deploy:** push to `main` → GitHub Actions → Netlify production deploy
+**Live:** https://leyeajibola.com *(the old `leye-ajibola.netlify.app` 301s here and is kept only as a legacy bridge)*
+**Deploy:** push to `main` → GitHub Actions → Cloudflare Pages production deploy
+(`cloudflare/wrangler-action@v3`, project `leye-ajibola`, branch `main`)
 
 ### Why no build step
 
@@ -74,11 +80,13 @@ index.html            markup + inline content
 404.html              not-found page
 favicon.svg
 robots.txt
-netlify.toml          build config, cache headers, security headers, redirects
+sitemap.xml
+_headers              Cloudflare Pages response headers (cache rules)
+_redirects            Cloudflare Pages 301 rules
 assets/css/style.css  all styles; design tokens in :root
 assets/js/projects.js ← single source of truth for project data
 assets/js/main.js     rendering + interactions
-.github/workflows/    deploy to Netlify on push to main
+.github/workflows/    deploy to Cloudflare Pages on push to main
 ```
 
 ---
@@ -130,7 +138,7 @@ The repo stays public; it is just no longer a featured project.
 
 ---
 
-## Netlify → Cloudflare migration (in progress)
+## Netlify → Cloudflare migration (complete — 24 Nov 2026)
 
 **The situation:** "Word Up Bible Reader" and "Bible in African Languages" are the *same app*,
 deployed twice — the Cloudflare Worker at `bible-app.leyesapps.workers.dev` and a Netlify mirror at
@@ -158,39 +166,65 @@ node $WR pages deploy <dir> --project-name=wordupbibleapp --branch=main --commit
 
 Two wrangler traps on this machine:
 
-1. **The credential file lives at `%APPDATA%\xdg.config\.wrangler\config\default.toml`**, not at
-   `~\.wrangler`. A plain `wrangler` invocation resolves the *other* path and reports
-   "Not logged in … set CLOUDFLARE_API_TOKEN". Either export
-   `XDG_CONFIG_HOME=$env:APPDATA\xdg.config`, or read the `oauth_token` out of that file and pass it
-   as `CLOUDFLARE_API_TOKEN`. The OAuth token is valid for about an hour from login.
+1. **The live credential file is `C:\Users\leyea\.wrangler\config\default.toml`** — wrangler 4.129
+   wrote it there on 5 Dec 2026. An older copy sits at
+   `%APPDATA%\xdg.config\.wrangler\config\default.toml` (last touched 9 Nov 2026) and is stale.
+   If `wrangler` reports "Not logged in", export `XDG_CONFIG_HOME=$env:APPDATA\xdg.config`, or read
+   `oauth_token` out of the file and pass it as `CLOUDFLARE_API_TOKEN`. The OAuth token is valid
+   for about an hour from login.
 2. **`wrangler` is not on PATH.** Use the binary inside the bible-app repo's `node_modules`.
+
+### Remaining Netlify sites (5 Dec 2026, verified against the Netlify API)
+
+The Netlify account holds four sites. **Two host nothing at all**; two are orphaned teaching-material
+sites with no Cloudflare equivalent.
+
+| Site | Behaviour | Hosting? |
+|---|---|---|
+| `leye-ajibola` | 301 → `https://leyeajibola.com/` | **No** — pure legacy bridge for the old hub URL |
+| `wordupbibleapp` | 301 → `https://wordup.leyesapps.com/` | **No** — pure legacy bridge for the old store-page URL |
+| `second-grade-prep` | 301 → `/app/` | **Yes** — live teaching material |
+| `the-fox-race` | 200, ~10.8 KB served | **Yes** — live teaching material |
+
+Neither live site is linked to a Git repo, and **their source is no longer on disk** — not found
+under `OneDrive\Documents`, `Documents`, `Downloads` or `C:\Users\Public`. Both were deployed
+manually from folders that no longer exist (12 Aug and 11 Jul 2026), so they cannot be migrated
+until the source is recovered or recreated.
+
+**Do not delete the two bridges.** They host nothing and keep old links — including the Google Play
+listing's website field — resolving to Cloudflare.
 
 ---
 
 ## Auto-deploy
 
-Three repos that deploy to Netlify run the same workflow (`.github/workflows/deploy.yml`):
+Eight repos deploy to Cloudflare Pages with the same workflow (`.github/workflows/deploy.yml`):
 
 ```yaml
 on: push -> main
 jobs.deploy:
   - checkout
   - setup-node 20
-  - npm i -g netlify-cli
-  - netlify deploy --prod --dir . --site $NETLIFY_SITE_ID --auth $NETLIFY_AUTH_TOKEN
+  - uses: cloudflare/wrangler-action@v3
+    with:
+      apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      command: pages deploy . --project-name=<project> --branch=main
 ```
 
-Secrets per repo: `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`.
+Secrets per repo: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+**No `NETLIFY_*` secret remains in any repo** — verified across all eight deploy repos, 5 Dec 2026.
 
-**Why Actions rather than the Netlify GitHub App:** the App needs a browser authorisation step.
-Actions need two repo secrets, which can be set entirely from the CLI. Same outcome, no manual
-step, and the workflow file is visible in the repo — which is itself a portfolio signal.
+**Why Actions rather than the Cloudflare Pages Git integration:** the integration needs a browser
+authorisation step. Actions need two repo secrets, which can be set entirely from the CLI. Same
+outcome, no manual step, and the workflow file is visible in the repo — which is itself a portfolio
+signal.
 
-**Netlify build hooks** also exist as a manual redeploy trigger:
-- portfolio → `https://api.netlify.com/build_hooks/6adbf5f07e28a72e0cf2e8c3`
-- cert-mastery → `https://api.netlify.com/build_hooks/6adbf5f16939f1614774163e`
+**A Pages project must exist before the workflow can deploy to it:**
+`wrangler pages project create <name> --production-branch=main`.
 
-`curl -X POST <hook>` redeploys from the linked source.
+The old Netlify build hooks (portfolio, cert-mastery) are vestigial — Cloudflare Pages redeploys on
+every push, so no manual hook is needed.
 
 ---
 
@@ -209,33 +243,43 @@ step, and the workflow file is visible in the repo — which is itself a portfol
 | 9 | ~~Delete `ars` + `report_analyzer`~~ | **Done 23 Oct 2026** — both permanently deleted from GitHub once the `delete_repo` scope was granted; local backups retained in the session workspace | — |
 | 10 | ~~Stale "Word Up" names in `bible-app`~~ | **Done 9 Nov 2026** — `public/privacy.html` title and body, and `public/sw.js` `CACHE_NAME` → `bible-in-african-languages-v12`. `package.json` and `capacitor.config.ts` were already correct | — |
 | 11 | **Store landing page has no repo** | `wordupbibleapp` is deployed but the source is not version-controlled — push it so the Play listing's website link has a source | 20 min |
-| 12 | **Repoint the Play listing's website field** | Still `https://wordupbibleapp.netlify.app/`; the migration target is `https://wordupbibleapp.pages.dev/`. After that, the Netlify store page can be deleted | 5 min |
-| 13 | **Delete the Netlify Bible mirror** | `bibleinafricanlanguages.netlify.app` is retired — delete the Netlify site once nothing links to it | 5 min |
+| 12 | **Repoint the Play listing's website field** | Still `https://wordupbibleapp.netlify.app/`. The migration target is `https://wordup.leyesapps.com/` — note the Netlify URL now **301s there anyway**, so the listing link already resolves to Cloudflare and this is cosmetic, not breakage | 5 min |
+| 13 | ~~**Delete the Netlify Bible mirror**~~ | **Done** — `bibleinafricanlanguages.netlify.app` no longer exists; the Netlify account holds only 4 sites (see *Remaining Netlify sites*) | — |
 | 14 | **Version the store landing page** | Same as #11 — source should live in a repo, not only in the session workspace | 20 min |
+| 18 | ⚠️ **Two live sites still hosted on Netlify** | `second-grade-prep` (teaching material) and `the-fox-race` (teaching material) are real Netlify deployments with no Cloudflare equivalent. Every other site in the fleet is Cloudflare or GitHub Pages. Migrating them needs their source on disk — it was not found in the usual roots, so the source has to be located first | 1 hr each, once source is found |
 | 15 | ⚠️ **`ngx-tracker` is behind Cloudflare Access** | The hub and the profile README link to `https://ngx-tracker.pages.dev`, but anonymous visitors get a **"Sign in — Cloudflare Access"** wall instead of the app. It still returns HTTP 200, so a plain link check will not catch it. Left as-is on 9 Nov 2026 because the app is a private work in progress — **before you apply, either remove the link from the hub and profile or open the app up** | 5 min |
 | 16 | ⚠️ **`donne4real/aso-oke` is an empty repo** | The flagship card's "Repository" link lands on a repo with only `.gitattributes` and one 132-byte LFS pointer — no README, no code. The finished README draft (`CAREER-ASSETS.md` Section 1), the whitepaper and both field reports are written but unpublished, and the project folder is not a git repo. A recruiter clicking the strongest card on the site currently finds nothing | 1 hr |
 | 17 | **Build Catalyst Radar** | Public repo `donne4real/catalyst-radar` exists (created 5 Dec 2026, commit `5f111af`) but holds only its design doc — **nothing is built**. News + SEC filings event system for the S&P 100, with a backtest harness and a two-LLM extraction ablation. Starts after Aso Oke ships 13 Dec 2026. M0–M3 (repo, EDGAR ingestion, price join, GDELT) need no LLM and no Aso Oke freeze, and are time-sensitive because GDELT's 3-month news window decays permanently. Design: `OneDrive\Documents\catalyst-radar\DESIGN.md` | 12–14 sessions |
 
 ---
 
-## Deploying a directory to an existing Netlify site
+## Deploying a directory to a Cloudflare Pages project
 
-The Netlify CLI is the only deploy path on this machine. One trap:
+This is the deploy path for all new work.
 
 ```powershell
-netlify deploy --prod --no-build --dir=. --site <site-id>
+$WR = 'C:\Users\leyea\OneDrive\Documents\Vibe Coding\Claude\bible-app\node_modules\wrangler\bin\wrangler.js'
+node $WR pages deploy <dir> --project-name=<project> --branch=main --commit-dirty=true
 ```
 
-**`--no-build` is required.** Without it the CLI tries to auto-detect the build command, finds
-several candidates (it even suggested `remix vite:build` for a static folder), and opens an
-interactive `inquirer` prompt. A non-interactive session cannot answer it, and the CLI dies with
-`Error: Netlify CLI has terminated unexpectedly` / `ERR_USE_AFTER_CLOSE: readline was closed`.
+Three traps on this machine:
 
-The CLI must also not be pointed at a folder whose parent contains a `package.json` — framework
-detection walks upward from the working directory. Deploy from a self-contained directory.
+1. **`wrangler` is not on PATH.** Use the binary inside the bible-app repo's `node_modules`.
+2. **The live credential is `C:\Users\leyea\.wrangler\config\default.toml`** — wrangler 4.129
+   wrote it there on 5 Dec 2026. An older copy sits at
+   `%APPDATA%\xdg.config\.wrangler\config\default.toml` (last touched 9 Nov 2026) and is stale.
+   If `wrangler` reports "Not logged in", export `XDG_CONFIG_HOME=$env:APPDATA\xdg.config`, or
+   read `oauth_token` out of the file and pass it as `CLOUDFLARE_API_TOKEN`.
+3. **A Pages project must exist before it can be deployed to:**
+   `wrangler pages project create <name> --production-branch=main`.
 
-Deploying to a site created through the API (`wordupbibleapp`) works with `--site <uuid>` — the
-UUID, not the site name.
+### Legacy: deploying to a Netlify site
+
+Only for the four leftover Netlify sites. The Netlify CLI needs `--no-build`, or it tries to
+auto-detect a build command, finds several candidates, opens an interactive `inquirer` prompt, and
+dies in a non-interactive session with `ERR_USE_AFTER_CLOSE: readline was closed`. Deploy from a
+self-contained directory — framework detection walks upward and finds a parent `package.json`
+otherwise. API-created sites need `--site <uuid>`, not the site name.
 
 ---
 
@@ -249,7 +293,7 @@ visitors off stale content:
    Current value: `20261110b` (bumped 10 Nov 2026 for the plain-language rewrite of all project
    copy, metric labels and the hero, plus the new "In plain English" glossary section, the
    location correction to Virginia, USA, and the CISSP/Security+/AWS certification line).
-2. `netlify.toml` sets `Cache-Control: public, max-age=0, must-revalidate` on `/assets/*` as a
+2. `_headers` sets `Cache-Control: public, max-age=0, must-revalidate` on `/assets/*` as a
    second line of defence.
 
 *What went wrong once:* the first build served `/assets/*` with `max-age=31536000, immutable`.
@@ -274,20 +318,22 @@ Editing only the **data** in `projects.js` needs no version bump — the file is
 
 ```powershell
 $urls = @(
- 'https://leye-ajibola.netlify.app',
- 'https://bible-app.leyesapps.workers.dev',
- 'https://bibleinafricanlanguages.netlify.app',
- 'https://wordupbibleapp.pages.dev',
- 'https://wordupbibleapp.netlify.app',
- 'https://bible-verse-detector.netlify.app',
- 'https://ngx-tracker.pages.dev',
- 'https://cert-mastery.netlify.app',
- 'https://certification-mastery.netlify.app',
- 'https://powerball-predictor.netlify.app',
+ 'https://leyeajibola.com',
+ 'https://bible.leyesapps.com',
+ 'https://wordup.leyesapps.com',
+ 'https://verses.leyesapps.com',
+ 'https://ngx.leyesapps.com',
+ 'https://certs.leyesapps.com',
+ 'https://powerball.leyesapps.com',
+ 'https://vocab.leyesapps.com',
+ 'https://plan.leyesapps.com',
+ 'https://nia.leyesapps.com',
+ 'https://news.leyesapps.com',
+ 'https://sermons.leyesapps.com',
+ 'https://marketsage.leyesapps.com',
+ 'https://calendar.leyesapps.com',
  'https://donne4real.github.io/exam-prep-ng/',
- 'https://donne4real.github.io/PocketOffice/',
- 'https://build-my-vocab.netlify.app',
- 'https://niatheinvestigator.netlify.app'
+ 'https://donne4real.github.io/PocketOffice/'
 )
 foreach ($u in $urls) {
   try { $r = Invoke-WebRequest $u -TimeoutSec 20 -UseBasicParsing

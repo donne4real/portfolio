@@ -10,7 +10,7 @@
 
 | # | Project | Domain | Where it lives | Status |
 |---|---|---|---|---|
-| 1 | **Portfolio hub** | Public presence | `leye-ajibola.netlify.app` | Live — 12 demos, auto-deploy |
+| 1 | **Portfolio hub** | Public presence | `leyeajibola.com` | Live — 12 demos, auto-deploy |
 | 2 | **Project Aso Oke** | ML/AI (flagship) | `OneDrive\Documents\aso-oke-project\` | Active — target ship **13 Dec 2026** |
 | 3 | **Master Development Plan** | Career governance | `OneDrive\Documents\Development PLan\` | Live: `Q4-2026-MASTER-PLAN.md` (v9) |
 | 4 | **Powerball Predictor** | Lottery / Python+Flask+JS | `Vibe Coding\Gemini\powerball-predictor\` (`donne4real/powerball-predictor`) | Live: powerball-predictor.netlify.app |
@@ -23,7 +23,7 @@
 
 ## 0. Portfolio & public presence (built 23 Oct 2026)
 
-**Hub:** https://leye-ajibola.netlify.app · **Repo:** `donne4real/portfolio` (public)
+**Hub:** https://leyeajibola.com · **Repo:** `donne4real/portfolio` (public)
 **Profile:** `donne4real/donne4real` (public, profile README) · **Plan:** `DEPLOYMENT-PLAN.md`
 
 Static HTML/CSS/JS, no build step, no framework. Content lives in one file (`assets/js/projects.js`); edit it, push, live in ~45s via GitHub Actions → Netlify.
@@ -311,7 +311,7 @@ Tracks ~146 NGX stocks. Cloudflare Pages + GitHub Actions, TDD, Kobo Terminal AP
 **Path:** `C:\Users\leyea\OneDrive\Documents\ZCodeProject\`
 **GitHub:** `donne4real/daily-plan`, `donne4real/PocketOffice`
 
-- `daily-plan/` — Vite app, **Netlify-deployed** (`netlify.toml` + `.netlify/state.json`)
+- `daily-plan/` — Vite app, **Cloudflare Pages-deployed** (`https://plan.leyesapps.com`, project `leyes-daily-plan`)
 - `PocketOffice/` + `PocketOffice-archive/`
 - `2nd Grade LLL Weekly Planner/` — xlsx planner
 - `build_teaching_slides.py` — teaching slide generator
@@ -406,7 +406,7 @@ React + TypeScript + Tailwind. **22 translations** (Yoruba, Igbo, Hausa, Twi, Pi
 
 ## 12. Vocab App
 
-**Live:** https://build-my-vocab.netlify.app  ·  **GitHub:** `donne4real/vocabulary_app`
+**Live:** https://vocab.leyesapps.com  ·  **GitHub:** `donne4real/vocabulary_app`
 
 ---
 
@@ -449,7 +449,7 @@ React + TypeScript + Tailwind. **22 translations** (Yoruba, Igbo, Hausa, Twi, Pi
 ## 16. Nia The Investigator
 
 **Path:** `Vibe Coding\Qwen\NiaTheInvestigator\`
-**Live:** https://niatheinvestigator.netlify.app  ·  `SESSION_LOG.md`
+**Live:** https://nia.leyesapps.com  ·  `SESSION_LOG.md`
 
 ---
 
@@ -588,14 +588,15 @@ No hub card, no live URL, no dashboard. The hub card (`status: "soon"`) goes liv
 ## Master git remote index (all under user `donne4real`)
 
 ```
-bible-app                    bible-app.leyesapps.workers.dev
-bible-verse-detector         bible-verse-detector.netlify.app
-bible-verse-detector-web     —
+bible-app                    bible.leyesapps.com
+bible-verse-detector         verses.leyesapps.com
+bible-verse-detector-web     verses.leyesapps.com
 exam-prep-ng                 —
-sermon-listener              —
-vocab-app (vocabulary_app)   build-my-vocab.netlify.app
-daily-plan                   Netlify
-ngx-tracker                  ngx-tracker.pages.dev
+sermon-listener              sermons.leyesapps.com
+vocab-app (vocabulary_app)   vocab.leyesapps.com
+daily-plan                   plan.leyesapps.com
+ngx-tracker                  ngx.leyesapps.com
+naija-news                   news.leyesapps.com
 PocketOffice                 —
 MarketSage-Analyzer          —
 100BaggerScreener            —
@@ -605,20 +606,30 @@ MutualFundAnalyzer           —
 stock-market-analyzer        —
 aso-oke                      Target: 13 Dec 2026
 catalyst-radar               not built yet — design in repo
-portfolio                    leye-ajibola.netlify.app
-powerball-predictor          powerball-predictor.netlify.app
+portfolio                    leyeajibola.com
+powerball-predictor          powerball.leyesapps.com
 donne4real (profile)         github.com/donne4real
-cert-mastery                 cert-mastery.netlify.app
+cert-mastery                 certs.leyesapps.com
 ```
 
-**Netlify sites owned (6):** `leye-ajibola` (portfolio) · `cert-mastery` · `certification-mastery` (mirror) · `powerball-predictor` · `wordupbibleapp` (store landing page, legacy) · `bibleinafricanlanguages` (reader mirror, retiring) · `bible-verse-detector`
+**Netlify sites (4, all legacy — verified via the Netlify API, 5 Dec 2026):** `leye-ajibola` (301 bridge → `leyeajibola.com`) · `wordupbibleapp` (301 bridge → `wordup.leyesapps.com`) · `second-grade-prep` (live teaching material) · `the-fox-race` (live teaching material). **Nothing new is deployed to Netlify — Cloudflare only, from 5 Dec 2026.**
 
-**Cloudflare (account `694ad92510731bd181993059e6ef9385`):**
-- Worker `bible-app` → https://bible-app.leyesapps.workers.dev — the app's primary host
+**Cloudflare (account `694ad92510731bd181993059e6ef9385`) — the only host for new work:**
+- Worker `bible-app` → https://bible.leyesapps.com — the app's primary host (alias `bible-app.leyesapps.workers.dev`)
 - D1 `bible-app-db` → cross-device sync
-- Pages `wordupbibleapp` → https://wordupbibleapp.pages.dev — store landing page (migration target)
-- Pages `ngx-tracker` → https://ngx-tracker.pages.dev
-- Pages `custody-calendar-aqq` → private, not featured
+- Worker `sermon-listener` → https://sermons.leyesapps.com
+- Worker `marketsage-redirect` → https://marketsage.leyesapps.com → `marketsage.streamlit.app`
+- Pages `leye-ajibola` → https://leyeajibola.com — the portfolio hub
+- Pages `wordupbibleapp` → https://wordup.leyesapps.com — store landing page
+- Pages `bible-verse-detector` → https://verses.leyesapps.com
+- Pages `cert-mastery` → https://certs.leyesapps.com
+- Pages `powerball-predictor` → https://powerball.leyesapps.com
+- Pages `build-my-vocab` → https://vocab.leyesapps.com
+- Pages `leyes-daily-plan` → https://plan.leyesapps.com
+- Pages `niatheinvestigator` → https://nia.leyesapps.com
+- Pages `ngx-tracker` → https://ngx.leyesapps.com
+- Pages `naija-news` → https://news.leyesapps.com
+- Pages `custody-calendar` → https://calendar.leyesapps.com — private, not featured
 
 ---
 
