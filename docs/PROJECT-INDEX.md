@@ -509,11 +509,11 @@ Sessions: Databricks Customer Academy passkey (14 Oct), restart VS Code kernel i
 
 ---
 
-## 23. Catalyst Radar — news & SEC filings event system (**collector built**)
+## 23. Catalyst Radar — news & SEC filings event system (**collector + extraction built**)
 
 **Path:** `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\` · **GitHub:** `donne4real/catalyst-radar` (public)
 **Design:** `catalyst-radar\DESIGN.md` — decision record D1–D10, module layout, extraction contract, evaluation design, build order, risk register
-**Status:** **first working increment shipped 5 Dec 2026** (`50c008e`) · corpus is live and growing · **extraction, scoring and backtest still to build** — that stage needs an LLM key
+**Status:** **extraction stage shipped 5 Dec 2026** (`5c75556`) — collector + extraction built, **119 tests passing** · daily collection now runs on GitHub Actions and commits the headline corpus, so the news history stops decaying · **price join, scoring, backtest harness and dashboard still to build** — the extractor needs a Google AI Studio key (free tier, decided 5 Dec 2026)
 
 Reads the previous day's financial news and SEC filings, works out what happened and which company it affects, then checks on a backtest whether the stocks it flagged actually moved.
 
@@ -598,6 +598,7 @@ No hub card, no live URL, no dashboard. The hub card (`status: "soon"`) goes liv
 | 9 Nov | Bible app renamed "Bible in African Languages"; Google Play listing verified (50+ downloads, Everyone, no reviews yet — the earlier "4.6★" was a mis-parse of Play's similar-apps carousel and was removed); store landing page deployed to Netlify `wordupbibleapp` **and** Cloudflare Pages `wordupbibleapp`; hub + profile README updated; **DocSummarization dropped** from the portfolio |
 | 5 Dec | **Catalyst Radar designed and registered** — news + SEC filings event system for the S&P 100, with a backtest harness and a two-LLM extraction ablation. Design locked in `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\DESIGN.md`; public repo `donne4real/catalyst-radar` created with the design as its first commit (`5f111af`). **Nothing built** — build starts after Aso Oke ships 13 Dec 2026 |
 | 5 Dec | **Catalyst Radar first working increment shipped** (`50c008e`) — the collector is built and running: **35,982** SEC 8-K filings (1994 → 2026-12-04, 100 companies) and **868** daily headlines, 55 tests passing. Two findings recorded: GDELT throttles this address with HTTP 429 (so Google News RSS became the primary news source), and near-duplicate detection needed a genre filter for generated quote pages rather than a tuned threshold (flagged pairs 36 → 20, precision ~47% → ~95%). Extraction, scoring and backtest still to build — that stage needs an LLM key. Also: project moved to `Vibe Coding\Minimax\`, and the **hosting policy set to Cloudflare only** (Netlify legacy; two personal teaching sites stay on Netlify as an accepted exception) |
+| 5 Dec | **Catalyst Radar extraction stage shipped** (`5c75556`) — one Pydantic schema shared by both extractors, a watchlist matcher with an alias table, **two deterministic guards** (ticker on the watchlist; quotation verbatim in the source), a Gemini free-tier client and an HF local/ZeroGPU client, one row per source per extractor so the head-to-head ablation compares like with like. **119 tests passing.** The headline record is now committed (`corpus/headlines.jsonl`) and a **GitHub Actions job runs daily at 06:17 UTC** — restore corpus, collect, export, commit — so the news history stops decaying. Measured on the real corpus before any model ran on it: **92.4% of headlines name a watched company and most are mentions, not events** ("Amazon Listed a 2-story Tiny Home…", "Lamoni residents want answers after Amazon packages go undelivered") — the measured evidence that the model stage is load-bearing. Extractor A = **Google AI Studio free tier** (owner-supplied key still outstanding); extractor B's model and endpoint still open |
 
 ---
 
