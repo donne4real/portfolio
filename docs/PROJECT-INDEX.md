@@ -612,7 +612,7 @@ donne4real (profile)         github.com/donne4real
 cert-mastery                 certs.leyesapps.com
 ```
 
-**Netlify sites (4, all legacy — verified via the Netlify API, 5 Dec 2026):** `leye-ajibola` (301 bridge → `leyeajibola.com`) · `wordupbibleapp` (301 bridge → `wordup.leyesapps.com`) · `second-grade-prep` (live teaching material) · `the-fox-race` (live teaching material). **Nothing new is deployed to Netlify — Cloudflare only, from 5 Dec 2026.**
+**Netlify sites (4, all legacy — verified via the Netlify API, 5 Dec 2026):** `leye-ajibola` (301 bridge → `leyeajibola.com`) · `wordupbibleapp` (301 bridge → `wordup.leyesapps.com`) · `second-grade-prep` (live teaching material) · `the-fox-race` (live teaching material). **Nothing new is deployed to Netlify — Cloudflare only, from 5 Dec 2026.** The two live teaching sites **stay on Netlify** as an accepted exception: their source is not on disk, and they are personal material rather than portfolio items.
 
 **Cloudflare (account `694ad92510731bd181993059e6ef9385`) — the only host for new work:**
 - Worker `bible-app` → https://bible.leyesapps.com — the app's primary host (alias `bible-app.leyesapps.workers.dev`)

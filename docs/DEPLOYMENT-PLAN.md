@@ -194,6 +194,12 @@ until the source is recovered or recreated.
 **Do not delete the two bridges.** They host nothing and keep old links — including the Google Play
 listing's website field — resolving to Cloudflare.
 
+**Decision (5 Dec 2026): the two live teaching sites stay on Netlify.** Their source is not on
+disk, so migrating them would mean reconstructing it first. They are personal teaching material
+rather than portfolio items, so they are an accepted exception to the Cloudflare-only rule, which
+governs new deployments. Every other site in the fleet — all 14 portfolio URLs — is on Cloudflare
+or GitHub Pages.
+
 ---
 
 ## Auto-deploy
@@ -246,7 +252,7 @@ every push, so no manual hook is needed.
 | 12 | **Repoint the Play listing's website field** | Still `https://wordupbibleapp.netlify.app/`. The migration target is `https://wordup.leyesapps.com/` — note the Netlify URL now **301s there anyway**, so the listing link already resolves to Cloudflare and this is cosmetic, not breakage | 5 min |
 | 13 | ~~**Delete the Netlify Bible mirror**~~ | **Done** — `bibleinafricanlanguages.netlify.app` no longer exists; the Netlify account holds only 4 sites (see *Remaining Netlify sites*) | — |
 | 14 | **Version the store landing page** | Same as #11 — source should live in a repo, not only in the session workspace | 20 min |
-| 18 | ⚠️ **Two live sites still hosted on Netlify** | `second-grade-prep` (teaching material) and `the-fox-race` (teaching material) are real Netlify deployments with no Cloudflare equivalent. Every other site in the fleet is Cloudflare or GitHub Pages. Migrating them needs their source on disk — it was not found in the usual roots, so the source has to be located first | 1 hr each, once source is found |
+| 18 | ✅ **Two live sites stay on Netlify — accepted exception (5 Dec 2026)** | `second-grade-prep` and `the-fox-race` are real Netlify deployments with no Cloudflare equivalent. Their source is not on disk, so migrating them would mean reconstructing it first. **Decision: leave them on Netlify.** They are personal teaching material, not portfolio items, so they sit outside the "Cloudflare only, for every new deployment" rule, which governs *new* work. Revisit only if the source resurfaces | none |
 | 15 | ⚠️ **`ngx-tracker` is behind Cloudflare Access** | The hub and the profile README link to `https://ngx-tracker.pages.dev`, but anonymous visitors get a **"Sign in — Cloudflare Access"** wall instead of the app. It still returns HTTP 200, so a plain link check will not catch it. Left as-is on 9 Nov 2026 because the app is a private work in progress — **before you apply, either remove the link from the hub and profile or open the app up** | 5 min |
 | 16 | ⚠️ **`donne4real/aso-oke` is an empty repo** | The flagship card's "Repository" link lands on a repo with only `.gitattributes` and one 132-byte LFS pointer — no README, no code. The finished README draft (`CAREER-ASSETS.md` Section 1), the whitepaper and both field reports are written but unpublished, and the project folder is not a git repo. A recruiter clicking the strongest card on the site currently finds nothing | 1 hr |
 | 17 | **Build Catalyst Radar** | Public repo `donne4real/catalyst-radar` exists (created 5 Dec 2026, commit `5f111af`) but holds only its design doc — **nothing is built**. News + SEC filings event system for the S&P 100, with a backtest harness and a two-LLM extraction ablation. Starts after Aso Oke ships 13 Dec 2026. M0–M3 (repo, EDGAR ingestion, price join, GDELT) need no LLM and no Aso Oke freeze, and are time-sensitive because GDELT's 3-month news window decays permanently. Design: `OneDrive\Documents\catalyst-radar\DESIGN.md` | 12–14 sessions |
