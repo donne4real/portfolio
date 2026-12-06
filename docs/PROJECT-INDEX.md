@@ -509,24 +509,35 @@ Sessions: Databricks Customer Academy passkey (14 Oct), restart VS Code kernel i
 
 ---
 
-## 23. Catalyst Radar — news & SEC filings event system (design locked)
+## 23. Catalyst Radar — news & SEC filings event system (**collector built**)
 
-**Path:** `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\` · **GitHub:** `donne4real/catalyst-radar` (public, **not built yet**)
-**Design:** `catalyst-radar\DESIGN.md` (19.1 KB, 5 Dec 2026) — decision record D1–D9, module layout, extraction contract, evaluation design, build order, risk register
-**Status:** design locked 5 Dec 2026 · repo created with the design as its first commit (`5f111af`) · **build starts after Project Aso Oke ships 13 Dec 2026**
+**Path:** `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\` · **GitHub:** `donne4real/catalyst-radar` (public)
+**Design:** `catalyst-radar\DESIGN.md` — decision record D1–D10, module layout, extraction contract, evaluation design, build order, risk register
+**Status:** **first working increment shipped 5 Dec 2026** (`50c008e`) · corpus is live and growing · **extraction, scoring and backtest still to build** — that stage needs an LLM key
 
 Reads the previous day's financial news and SEC filings, works out what happened and which company it affects, then checks on a backtest whether the stocks it flagged actually moved.
+
+### What is built right now
+| Piece | State |
+|---|---|
+| Watchlist | 101 S&P 100 securities, snapshotted with an as-of date, refreshed by a script (not hard-coded — membership changes) |
+| SEC filings | **35,982** 8-K filings, 100 companies, **1994-01-10 → 2026-12-04**, every one carrying its item codes |
+| News headlines | **868** distinct headlines from the last day · 20 syndicated copies flagged · 25 generated quote pages filtered |
+| Dedupe | Exact-duplicate hashing + near-duplicate detection, tuned against real pairs from the first collection |
+| Tests | **55 passing** |
+| Extraction (LLM) | Not built — **next** |
+| Scoring · backtest · dashboard | Not built |
 
 ### Locked decisions
 | # | Decision | Value |
 |---|---|---|
 | D1 | Goal | Public portfolio project (job-facing) |
-| D2 | Channels | GDELT DOC 2.0 news + SEC EDGAR filings |
+| D2 | Channels | SEC EDGAR filings + **Google News RSS** (GDELT as backup) — amended 5 Dec 2026 |
 | D3 | Evaluation | Backtest harness with a train/report split |
 | D4 | Universe | S&P 100 |
 | D5 | History | Free sources only — news ~3 months and growing, filings 2+ years |
 | D6 | Extraction | Two LLMs, one schema, compared head-to-head |
-| D7–D9 | Repo / path / effort | `donne4real/catalyst-radar` · `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\` · ≤3 hrs/wk |
+| D7–D10 | Repo / path / effort / hosting | `donne4real/catalyst-radar` · `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\` · ≤3 hrs/wk · **Cloudflare only** |
 
 ### Key design points
 - **The SEC already classifies the event.** 8-K item codes (1.01 material agreement, 2.02 results, 5.02 management change) mean the filings channel needs **no LLM for classification** — only for interpretation. Roughly halves LLM spend on that channel.
@@ -534,16 +545,20 @@ Reads the previous day's financial news and SEC filings, works out what happened
 - **The evaluation harness is the deliverable, not the dashboard.** Baselines B0–B3 (random / all-mentioned / VADER headline sentiment / buy-and-hold SPY), a noise band so 0.3% moves count as misses, and a train/report split so weights are never tuned on the months they are measured on.
 - **Honest reporting is committed** — if the system does not beat naive sentiment, that gets published too, matching the Aso Oke precedent.
 
+### Two findings from the first real collection (5 Dec 2026)
+- **GDELT throttles harder than it documents.** Every query — every syntax, at 5.5 s and 12 s spacing, after a 60 s cooldown — returned HTTP 429. Google News RSS was added as the primary source; the GDELT client now **fails fast** on 429 rather than retrying every remaining query.
+- **The duplicate detector needed a genre filter, not a better threshold.** All 36 flagged pairs were reviewed; *every* false positive was a generated quote page (options chains, bond profiles, chart widgets) that shares one template. False positives scored as high as 0.833 while true positives went as low as 0.600, so no threshold separates them. Filtering the genre took flagged pairs 36 → 20 and near-duplicate precision from ~47% to ~95%.
+- **The raw headline feed is noisy by design** — local crime reports, consumer pieces and retail stories that merely mention a watched company. Only the relevance filter in the extraction stage can separate those from "this company just agreed to be acquired", which is direct evidence that the LLM stage is load-bearing rather than optional.
+
 ### Build order — 12–14 sessions at ≤3 hrs/wk
-M0 repo skeleton → M1 EDGAR ingestion → M2 price join → M3 GDELT + dedupe → M4 extraction contract + extractor A → M5 extractor B + A/B ablation → M6 scoring + backtest → M7 baselines + metrics → M8 dashboard + cron → M9 README/results/hub card.
-**M0–M3 need no LLM and no Aso Oke freeze** — and they are the time-sensitive ones, because GDELT's news history decays permanently and cannot be recovered later.
+M0 repo skeleton ✅ → M1 EDGAR ingestion ✅ → M2 price join ⬜ → M3 news + dedupe ◐ (ingest half done) → M4 extraction contract + extractor A ⬜ **next** → M5 extractor B + A/B ablation ⬜ → M6 scoring + backtest ⬜ → M7 baselines + metrics ⬜ → M8 dashboard + cron ⬜ → M9 README/results/hub card ⬜.
 
 ### Data sources — all free, no API key
-GDELT DOC 2.0 (headlines, no body, ~3-month window) · GDELT Context 2.0 (matched sentence, 72 h) · `data.sec.gov` submissions (needs a `User-Agent` with a contact, <10 req/s) · `efts.sec.gov` full-text search (2001+) · `company_tickers.json` · yfinance daily bars.
+**Google News RSS** (headlines, publisher prefix stripped, `news.google.com` redirect links) · GDELT DOC 2.0 (headlines, no body, ~3-month window — **currently 429-throttled from this address**) · GDELT Context 2.0 (matched sentence, 72 h) · `data.sec.gov` submissions (needs a `User-Agent` with a contact, <10 req/s) · `efts.sec.gov` full-text search (2001+) · `company_tickers.json` · yfinance daily bars.
 *Both APIs one would naturally reach for are premium-gated: Finnhub `/news-sentiment` and Alpha Vantage `NEWS_SENTIMENT`.*
 
 ### Not yet public
-No hub card, no live URL, no dashboard. The hub card (`status: "soon"`) goes live only when the dashboard is deployed, per `portfolio-ops\README.md` §3.
+No hub card, no live URL, no dashboard. The hub card (`status: "soon"`) goes live only when the dashboard is deployed, per `portfolio-ops\README.md` §3. The repo is public and shows real work, but the project produces no output a visitor can see yet.
 
 ---
 
@@ -582,6 +597,7 @@ No hub card, no live URL, no dashboard. The hub card (`status: "soon"`) goes liv
 | 23 Oct | Story of Lee & Kemi; this index |
 | 9 Nov | Bible app renamed "Bible in African Languages"; Google Play listing verified (50+ downloads, Everyone, no reviews yet — the earlier "4.6★" was a mis-parse of Play's similar-apps carousel and was removed); store landing page deployed to Netlify `wordupbibleapp` **and** Cloudflare Pages `wordupbibleapp`; hub + profile README updated; **DocSummarization dropped** from the portfolio |
 | 5 Dec | **Catalyst Radar designed and registered** — news + SEC filings event system for the S&P 100, with a backtest harness and a two-LLM extraction ablation. Design locked in `OneDrive\Documents\Vibe Coding\Minimax\catalyst-radar\DESIGN.md`; public repo `donne4real/catalyst-radar` created with the design as its first commit (`5f111af`). **Nothing built** — build starts after Aso Oke ships 13 Dec 2026 |
+| 5 Dec | **Catalyst Radar first working increment shipped** (`50c008e`) — the collector is built and running: **35,982** SEC 8-K filings (1994 → 2026-12-04, 100 companies) and **868** daily headlines, 55 tests passing. Two findings recorded: GDELT throttles this address with HTTP 429 (so Google News RSS became the primary news source), and near-duplicate detection needed a genre filter for generated quote pages rather than a tuned threshold (flagged pairs 36 → 20, precision ~47% → ~95%). Extraction, scoring and backtest still to build — that stage needs an LLM key. Also: project moved to `Vibe Coding\Minimax\`, and the **hosting policy set to Cloudflare only** (Netlify legacy; two personal teaching sites stay on Netlify as an accepted exception) |
 
 ---
 
