@@ -650,6 +650,12 @@ const DEMOS = [
     state: "up"
   },
   {
+    name: "Catalyst Radar",
+    url: "https://radar.leyesapps.com",
+    desc: "Reads the day's financial news and SEC filings for the S&P 100, extracts the events, then measures whether the flagged stocks actually moved — and publishes the result even when it is a null.",
+    state: "up"
+  },
+  {
     name: "NGX Tracker",
     url: "https://ngx.leyesapps.com",
     desc: "~146 Nigerian Exchange stocks updated daily via GitHub Actions. Private — behind Cloudflare Access.",
@@ -666,7 +672,7 @@ const DEMOS = [
 /* ---------- HEADLINE STATS (all verified) ---------- */
 const STATS = [
   { value: "−60.6 pts", label: "Yorùbá WER reduction",        note: "32.0% omniASR vs 92.6% Whisper v3 baseline" },
-  { value: "14",        label: "Live web & Play apps",        note: "12 public + 2 Cloudflare Zero Trust apps" },
+  { value: "15",        label: "Live web & Play apps",        note: "13 public + 2 Cloudflare Zero Trust apps" },
   { value: "14,475",    label: "CI-gated exam questions",     note: "1,800 pro certs + 12,675 WAEC/NECO/JAMB" },
   { value: "22",        label: "Active shipped systems",      note: "Plus 11 legacy finance tools consolidated into 1" }
 ];
