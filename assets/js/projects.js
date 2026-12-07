@@ -293,6 +293,34 @@ const PROJECTS = [
     ]
   },
   {
+    id: "catalyst-radar",
+    category: "finance",
+    title: "Catalyst Radar",
+    kind: "News & SEC filings event system with a published backtest",
+    status: "live",
+    featured: true,
+    descTech: "Reads the previous day's financial headlines (Google News RSS) and SEC 8-K filings (EDGAR) for the S&P 100, uses a language model to extract which company an event affects and in which direction, gates every extraction through two deterministic guards (the ticker must be on the watchlist, the quoted sentence must appear verbatim in the source), then joins the flagged stocks to 1,026,850 daily price bars and measures the result against four baselines on a held-out window it was never tuned on. Published result: the learned ranker returned +6.0 bps over one day (95% interval −3.0 to +15.4, permutation p = 0.21) and +24.3 bps over five days (+2.9 to +45.2, p = 0.13) — ahead of every baseline, and not statistically established, so it is published as a null. 217 pytest tests, including a power check that recovers a planted edge in synthetic data and reports a null when there is not one.",
+    descPlain: "Every morning it reads yesterday's financial news and the official SEC filings for the 100 biggest listed US companies, works out what happened and which company it affects, then checks whether the stocks it flagged really moved. Two fixed rules stop it publishing anything it made up, and it measures itself against four simpler strategies on seven years it was never tuned on. The honest answer right now is that it does not beat them by a margin you can trust — so the page says exactly that, with the numbers, instead of hiding it.",
+    architecture: {
+      problem: "News and filings move stocks every day, but nothing says which events actually carried information — and most published claims of predictive power are never measured against a baseline at all.",
+      constraints: "No server budget and a free-only source set (SEC EDGAR, Google News RSS, a keyless price API); the language model must run on a free tier; and a published number must be reproducible from the repository alone, on any machine, without this laptop.",
+      tradeoff: "The filings channel takes its event types from the SEC's own item codes — so the corpus stays stable and the language model is not in that loop — while the headline channel carries the model and is published as a preview until it has enough history to measure. The harness refuses to fit below 200 measurable training events, and never tunes on the window it reports.",
+      outcome: "35,982 filings, 35,820 measured event-returns, and a published null: the ranking is ahead of every baseline and none of the gap is established. The page computes nothing itself, so it cannot disagree with the repository."
+    },
+    tags: ["Python", "LLM Extraction", "SEC EDGAR", "Backtesting", "Cloudflare Pages", "GitHub Actions", "pytest"],
+    metrics: [
+      ["Filings collected", "35,982 SEC 8-Ks, 1994–2026"],
+      ["Events measured", "35,820 event-returns vs the index"],
+      ["Held-out window", "2020–2026, never tuned on"],
+      ["Published result", "+6.0 bps over 1 day, p = 0.21 — a null"],
+      ["Automated tests", "217 pytest passing"]
+    ],
+    links: [
+      { label: "Live", href: "https://catalyst-radar-4g3.pages.dev", external: true },
+      { label: "Repository", href: "https://github.com/donne4real/catalyst-radar" }
+    ]
+  },
+  {
     id: "ngx-tracker",
     category: "finance",
     title: "NGX Tracker",
