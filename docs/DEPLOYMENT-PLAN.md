@@ -139,8 +139,15 @@ The repo stays public; it is just no longer a featured project.
 **Catalyst Radar got its hub card on 7 Dec 2026**, when the dashboard shipped: the pipeline, the
 evaluation harness and the measured result (a null, published as one) were already in place, but
 there was nothing to link to — no dashboard meant no card. It is now live at
-`catalyst-radar-4g3.pages.dev` (Cloudflare Pages project `catalyst-radar`, deployed by
+`radar.leyesapps.com` (Cloudflare Pages project `catalyst-radar`, deployed by
 `.github/workflows/deploy.yml`), and the card carries the measured result rather than a promise.
+
+**The custom domain needs the CNAME to be DNS-only.** `radar.leyesapps.com` → CNAME →
+`catalyst-radar-4g3.pages.dev`. Created **proxied** (orange cloud), the record is flattened to A
+records and Pages never sees the CNAME, so its own validation sits at `CNAME record not set`
+forever. Set it to **DNS only** (grey cloud) and Pages validates it, issues the certificate and
+the domain goes live on its own. The site still serves over Cloudflare's edge either way — the
+zone's proxy rules are not what is serving it, Pages is.
 
 ---
 
