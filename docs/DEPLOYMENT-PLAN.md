@@ -131,10 +131,16 @@ The repo stays public; it is just no longer a featured project.
 
 | Visibility | Repos |
 |---|---|
-| **Public, featured** | portfolio, donne4real (profile), aso-oke, bible-app, bible-verse-detector, bible-verse-detector-web, cert-mastery, datainsight, exam-prep-ng, MarketSage-Analyzer, CombinedMarketAnalyzer, ETFAnalyzer, MutualFundAnalyzer, 100BaggerScreener, stock-market-analyzer, wagner_stock_screener, stock_screener, ngx-tracker, PocketOffice, vocabulary_app, sermon-listener, ds4a_work, Amazon-Bedrock-Summarization-Long-Document-POC |
-| **Public, not featured** | daily-plan, tappers-apprentice, DocSummarization — dropped from the hub and profile README on request; repos stay public. **catalyst-radar** — created 5 Dec 2026; the pipeline and the evaluation harness are built (7 Dec 2026) and the measured result is published, but there is no dashboard to link to, so it gets no hub card until the dashboard ships |
+| **Public, featured** | portfolio, donne4real (profile), aso-oke, bible-app, bible-verse-detector, bible-verse-detector-web, cert-mastery, datainsight, exam-prep-ng, MarketSage-Analyzer, CombinedMarketAnalyzer, ETFAnalyzer, MutualFundAnalyzer, 100BaggerScreener, stock-market-analyzer, wagner_stock_screener, stock_screener, ngx-tracker, PocketOffice, vocabulary_app, sermon-listener, ds4a_work, Amazon-Bedrock-Summarization-Long-Document-POC, **catalyst-radar** |
+| **Public, not featured** | daily-plan, tappers-apprentice, DocSummarization — dropped from the hub and profile README on request; repos stay public |
 | **Private (kept)** | stage_local_llm, qwen2.5-1.5b-model, data_insights |
-| **Deleted 23 Oct 2026** | ars, report_analyzer *(audit-report workstream — deleted after `delete_repo` scope was granted; local backup kept)* |
+| **Deleted 23 Oct 2026** | ars, report_analyzer *(audit-report workstream — deleted after `delete_repo` scope was granted; local backup kept) |
+
+**Catalyst Radar got its hub card on 7 Dec 2026**, when the dashboard shipped: the pipeline, the
+evaluation harness and the measured result (a null, published as one) were already in place, but
+there was nothing to link to — no dashboard meant no card. It is now live at
+`catalyst-radar-4g3.pages.dev` (Cloudflare Pages project `catalyst-radar`, deployed by
+`.github/workflows/deploy.yml`), and the card carries the measured result rather than a promise.
 
 ---
 
