@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a Zero-Dependency Offline Office Suite for Locked-Down PCs — Leye Ajibola</title>
+<meta name="description" content="How PocketOffice ships 6 multi-tabbed office apps, a 96-function Excel formula engine, and 145 automated unit + CDP browser checks with zero npm dependencies or build step.">
+<link rel="canonical" href="https://leyeajibola.com/notes/pocketoffice-zero-dep">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building a Zero-Dependency Offline Office Suite for Locked-Down PCs">
+<meta property="og:description" content="6 full browser office apps, 96 Calc formula functions, 68 Node unit tests + 77 headless Chromium CDP checks, CSP/DOMPurify hardening and a 6.2 MB standalone HTML build.">
+<meta property="og:image" content="https://leyeajibola.com/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://leyeajibola.com/assets/og-card.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261207a">
+<link rel="stylesheet" href="../assets/css/notes.css?v=20261207a">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">LA</span>
+      <span class="brand-text">Leye Ajibola</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#flagship">Flagship</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#writing" class="active">Writing</a>
+      <a href="../resume.html">Résumé</a>
+    </nav>
+    <div class="header-controls">
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="note-wrap">
+  <a class="note-back" href="../index.html#writing">&larr; Back to portfolio</a>
+
+  <header class="note-header">
+    <div class="note-meta">
+      <span>CASE STUDY &middot; SYSTEMS ENGINEERING</span>
+      <span class="dim">&middot;</span>
+      <span class="dim">4 min read</span>
+      <span class="dim">&middot;</span>
+      <span class="dim">November 2026</span>
+    </div>
+    <h1>Building a Zero-Dependency Offline Office Suite for Locked-Down PCs</h1>
+    <p class="note-dek">
+      No admin rights, AppLocker blocking unknown executables, and no internet — how those three constraints
+      shaped PocketOffice v2.1 into six full browser tools backed by 145 automated checks.
+    </p>
+  </header>
+
+  <article class="note-body">
+    <h2>1. Designing for hostile runtime constraints</h2>
+    <p>
+      Many enterprise, government and school workstations enforce three simultaneous restrictions:
+      <strong>no admin privileges</strong> to install software, <strong>AppLocker</strong> blocking portable
+      <code>.exe</code> binaries, and <strong>air-gapped or restricted internet</strong>. The one trusted binary
+      already installed everywhere is the browser (Edge or Chrome).
+    </p>
+    <p>
+      <a href="https://donne4real.github.io/PocketOffice/" target="_blank" rel="noopener">PocketOffice</a> turns that
+      constraint into an architecture: classic <code>&lt;script&gt;</code> vanilla JavaScript with
+      <strong>zero bundler, zero ES modules</strong> (which fail on <code>file://</code> URLs due to CORS),
+      <strong>zero npm runtime packages</strong>, and locally vendored libraries plus three SIL OFL variable font
+      families (Inter, Lora, JetBrains Mono) embedded directly on disk — and optionally compiled into a single
+      <strong>6.2 MB standalone HTML file</strong> (<code>PocketOffice-standalone.html</code>) that runs from a USB stick.
+    </p>
+
+    <h2>2. Six tools, one pure formula engine</h2>
+    <p>
+      PocketOffice ships six integrated apps — <strong>Writer</strong> (<code>.docx</code>/<code>.pdf</code>/<code>.html</code>),
+      <strong>Calc</strong> (<code>.xlsx</code>/<code>.csv</code> + charts), <strong>Impress</strong> (16:9 <code>.pptx</code>/<code>.pdf</code>
+      with speaker notes and element grouping), <strong>Text Editor</strong>, <strong>PDF Tools</strong> (merge, split, rotate,
+      annotate, draw-sign), and <strong>GFM Markdown</strong> — with multi-document tabs, drag-to-reorder,
+      <code>Ctrl+Shift+T</code> closed-tab recovery, and IndexedDB autosave.
+    </p>
+    <p>
+      The hardest engineering component was rewriting Calc's formula engine (<code>js/formula.js</code>) as a pure,
+      dependency-free parser and evaluator supporting <strong>96 Excel functions</strong> (including <code>XLOOKUP</code>,
+      <code>SUMIFS</code>, <code>COUNTIFS</code>, <code>AVERAGEIFS</code>, <code>IFS</code>, <code>SWITCH</code>,
+      <code>SUMPRODUCT</code>, <code>DATEDIF</code>, <code>EOMONTH</code>, and <code>TEXTJOIN</code>),
+      <code>$A$1</code> absolute references, cross-sheet <code>Sheet!A1</code> links, cycle detection (<code>#CYCLE!</code>),
+      and token/nesting caps to prevent crafted-formula DoS.
+    </p>
+
+    <h2>3. Hardening security &amp; preventing silent data loss</h2>
+    <ul>
+      <li><strong>Supply-chain &amp; CVE patching:</strong> Locked down <code>pdf.js</code> with <code>isEvalSupported: false</code> (closing CVE-2024-4367), upgraded SheetJS to 0.20.3, patched <code>mammoth</code>, routed all opened HTML and Markdown through <strong>DOMPurify 3.2.6</strong>, and enforced a strict <code>Content-Security-Policy</code> with zero inline handlers.</li>
+      <li><strong>Lazy library loading &amp; startup speed:</strong> Heavy vendored libraries (<code>pdf.js</code>, <code>pdf-lib</code>, <code>jsPDF</code>, SheetJS, <code>docx</code>, <code>PptxGenJS</code>) load only on first use, while Calc renders 20 rows initially instead of 100,000 cells at boot.</li>
+      <li><strong>Multi-window conflict guard &amp; one-click ZIP backup:</strong> Opening PocketOffice in two tabs detects the second window and pauses autosave there to prevent silent clobbering, while a single backup button exports every open document across all six tools into one recoverable <code>.zip</code> archive.</li>
+      <li><strong>Fidelity fixes in Writer export:</strong> Preserves merged table cells (<code>colspan</code>/<code>rowspan</code>), page breaks, headers/footers, and embedded Latin font subsets across <code>.docx</code> and <code>.pdf</code> round-trips.</li>
+    </ul>
+
+    <h2>4. Testing without heavy frameworks</h2>
+    <div class="note-table-wrap">
+      <table class="note-table">
+        <thead>
+          <tr><th>Test Layer</th><th>Runner</th><th>Checks</th><th>What It Guards</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Unit suite</strong></td>
+            <td class="mono">node --test</td>
+            <td class="mono good">68 passing</td>
+            <td>96-function Calc engine, merged-table DOCX/PDF export, font cmap subsetting, PDF page-range parser, Impress deck sanitizer, undo history &amp; CSV backup.</td>
+          </tr>
+          <tr>
+            <td><strong>Browser E2E suite</strong></td>
+            <td class="mono">Raw CDP (Chromium/Edge)</td>
+            <td class="mono good">77 checks</td>
+            <td>Lazy loading, Calc charts/fill-down/XLSX round-trips, Writer exports, multi-tab restore, multi-window lock &amp; standalone HTML smoke test in GitHub Actions CI.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-callout">
+      <p class="note-callout-title">Key engineering takeaway</p>
+      <p>
+        Zero-dependency doesn't mean low-rigor. Writing a thin Chrome DevTools Protocol driver (<code>tests/browser/cdp.js</code>)
+        paired with built-in <code>node --test</code> gave PocketOffice <strong>145 automated checks in CI</strong> without
+        a single third-party test framework or runtime dependency — keeping the entire suite portable, auditable and 100% offline.
+      </p>
+    </div>
+
+    <div class="note-nav">
+      <a class="btn btn-sm btn-ghost" href="offline-first-africa.html">&larr; Prev: Offline-First Systems</a>
+      <a class="btn btn-sm btn-primary" href="../index.html#projects">Explore all projects &rarr;</a>
+    </div>
+  </article>
+</main>
+
+<script>
+(function(){var s=null;try{s=localStorage.getItem("la-theme")}catch(_){}var p=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function a(t){document.documentElement.setAttribute("data-theme",t);var x=document.getElementById("iconSun"),y=document.getElementById("iconMoon");if(x&&y){x.style.display=t==="light"?"none":"block";y.style.display=t==="light"?"block":"none"}}a(s||p);var b=document.getElementById("themeToggle");if(b)b.addEventListener("click",function(){var n=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";a(n);try{localStorage.setItem("la-theme",n)}catch(_){}})})();
+</script>
+</body>
+</html>

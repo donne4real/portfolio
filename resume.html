@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leye Ajibola — Résumé</title>
-<meta name="description" content="Résumé of Leye Ajibola — AI Engineer. Production ASR, NMT, local-LLM and Cloudflare edge systems across 22 active shipped projects.">
+<meta name="description" content="Résumé of Leye Ajibola — AI Engineer. Production ASR, NMT, local-LLM and Cloudflare edge systems across 24 active shipped projects.">
 <meta name="author" content="Leye Ajibola">
 <meta name="theme-color" content="#080A0F">
 <link rel="canonical" href="https://leyeajibola.com/resume.html">
@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261125b">
-<link rel="stylesheet" href="assets/css/resume.css?v=20261125b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207b">
+<link rel="stylesheet" href="assets/css/resume.css?v=20261207b">
 </head>
 <body class="resume-body">
 
@@ -69,7 +69,7 @@
     <section class="resume-section">
       <h2>Summary</h2>
       <ul class="resume-bullets">
-        <li><strong>22 active shipped projects</strong> (14 running live across Cloudflare Pages, Workers, GitHub Pages, Streamlit and Google Play; plus 11 legacy finance prototypes consolidated into MarketSage Unified).</li>
+        <li><strong>24 active shipped projects</strong> (16 running live across Cloudflare Pages, Workers, GitHub Pages, Streamlit, iOS App Store and Google Play; plus 11 legacy finance prototypes consolidated into MarketSage Unified).</li>
         <li>Flagship: <strong>Aso Oke</strong>, a Yorùbá ASR &amp; NMT system cutting word-error rate from <strong>92.6%</strong> (Whisper large-v3 baseline) to <strong>32.0%</strong> on FLEURS test and <strong>27.7%</strong> on unseen speakers on a $400 budget, with ZeroGPU <code>fp16</code> translation at <strong>1.99s / 2.51s p95</strong>.</li>
         <li>Published <strong>14,475 CI-gated practice questions</strong> across professional certifications (1,800) and Nigerian WAEC/NECO/JAMB boards (12,675) using automated Python curriculum pipelines.</li>
         <li>Engineered for <strong>offline-first &amp; low-bandwidth</strong> reliability: on-device LLMs, 19-language offline Bible PWA/Android app, browser office suite and WhatsApp/USSD clinical triage.</li>
@@ -137,15 +137,17 @@
       <div class="resume-item">
         <div class="resume-item-head">
           <strong>Bible in African Languages</strong>
-          <span class="resume-tag">Live &middot; 50+ Google Play downloads</span>
+          <span class="resume-tag">Live &middot; iOS App Store, Google Play &amp; Web</span>
         </div>
-        <p>Offline-first reader with 22 translations (19 bundled offline), interlinear comparison, 4 reading plans and Cloudflare D1 sync; 45 automated Jest tests, zero user tracking. React 19, TypeScript, Tailwind v4, Cloudflare Workers + D1, Capacitor.</p>
+        <p>Offline-first v2.4.3 reader with 22 translations (19 bundled offline), 4-way interlinear comparison, 4 reading plans and Cloudflare D1 sync; 45 automated Jest tests, zero user tracking. React 19, TypeScript, Tailwind v4, Cloudflare Workers + D1, Capacitor (iOS &amp; Android).</p>
         <p class="resume-links">
           <a href="https://bible.leyesapps.com" target="_blank" rel="noopener">bible.leyesapps.com</a>
           <span aria-hidden="true">&middot;</span>
-          <a href="https://wordup.leyesapps.com" target="_blank" rel="noopener">wordup.leyesapps.com</a>
+          <a href="https://apps.apple.com/us/app/bible-in-african-languages/id6837424423" target="_blank" rel="noopener">App Store (iOS)</a>
           <span aria-hidden="true">&middot;</span>
           <a href="https://play.google.com/store/apps/details?id=com.wordupafrica.biblereader" target="_blank" rel="noopener">Google Play</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://wordup.leyesapps.com" target="_blank" rel="noopener">wordup.leyesapps.com</a>
         </p>
       </div>
 
@@ -174,6 +176,19 @@
 
       <div class="resume-item">
         <div class="resume-item-head">
+          <strong>Catalyst Radar &mdash; News &amp; SEC 8-K Event Backtester</strong>
+          <span class="resume-tag">Live &middot; 229 tests</span>
+        </div>
+        <p>S&amp;P 100 event-study system combining SEC EDGAR 8-K filings (35,982 filings, 1994&ndash;2026) and Google News RSS LLM extraction with two deterministic hallucination guards, measured across 35,820 event-returns on a held-out 2020&ndash;2026 window (published honestly as a null: +6.0 bps 1d, p = 0.21). Python, SEC EDGAR, GitHub Actions, Cloudflare Pages, 229 pytest tests.</p>
+        <p class="resume-links">
+          <a href="https://radar.leyesapps.com" target="_blank" rel="noopener">radar.leyesapps.com</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/donne4real/catalyst-radar" target="_blank" rel="noopener">github.com/donne4real/catalyst-radar</a>
+        </p>
+      </div>
+
+      <div class="resume-item">
+        <div class="resume-item-head">
           <strong>NGX Tracker &mdash; Nigerian Exchange Equities Pipeline</strong>
           <span class="resume-tag">Live (Cloudflare Access) &middot; ~146 stocks</span>
         </div>
@@ -189,6 +204,19 @@
 
       <div class="resume-item">
         <div class="resume-item-head">
+          <strong>Netflix Explorer &mdash; 70-Country Catalog &amp; NLP Discovery</strong>
+          <span class="resume-tag">Live &middot; 27 CI tests</span>
+        </div>
+        <p>Streamlit + Plotly app exploring Netflix across 70 countries with deterministic zero-key NLP mood search, interactive choropleth world map, two-country catalog diff, TMDB origin-country discovery (Nollywood/K-drama), lazy YouTube trailers, 15-min cache bucketing and cloud-safe watchlist JSON export/import. Backed by 27 pytest + headless AppTest UI checks in GitHub Actions.</p>
+        <p class="resume-links">
+          <a href="https://netflix-explorer-donne4real.streamlit.app/" target="_blank" rel="noopener">netflix-explorer-donne4real.streamlit.app</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/donne4real/netflix-explorer" target="_blank" rel="noopener">github.com/donne4real/netflix-explorer</a>
+        </p>
+      </div>
+
+      <div class="resume-item">
+        <div class="resume-item-head">
           <strong>Exam Prep NG &middot; Cert Mastery &middot; LingoLoom</strong>
           <span class="resume-tag">Live PWAs &middot; 14,475 questions</span>
         </div>
@@ -198,9 +226,9 @@
       <div class="resume-item">
         <div class="resume-item-head">
           <strong>PocketOffice &middot; Daily Plan Cockpit &middot; Custody Calendar &middot; Junk Sweep</strong>
-          <span class="resume-tag">Live &amp; desktop tools</span>
+          <span class="resume-tag">Live &middot; 145 CI checks</span>
         </div>
-        <p>Zero-dependency offline browser office suite (6 apps + 6.5 MB standalone HTML), JSON-schema-validated Daily Plan (<a href="https://plan.leyesapps.com" target="_blank" rel="noopener">plan.leyesapps.com</a>), Cloudflare Access OTP-protected Custody Calendar (<a href="https://calendar.leyesapps.com" target="_blank" rel="noopener">calendar.leyesapps.com</a>), and 6-account Python IMAP + Thunderbird WebExtension.</p>
+        <p>Zero-dependency offline browser office suite v2.1 (6 apps, 96 Excel functions, 6.2 MB standalone HTML, CSP/DOMPurify hardened, 68 Node unit + 77 raw CDP browser checks), JSON-schema-validated Daily Plan (<a href="https://plan.leyesapps.com" target="_blank" rel="noopener">plan.leyesapps.com</a>), Cloudflare Access OTP-protected Custody Calendar (<a href="https://calendar.leyesapps.com" target="_blank" rel="noopener">calendar.leyesapps.com</a>), and 6-account Python IMAP + Thunderbird WebExtension.</p>
       </div>
 
       <div class="resume-item">
@@ -240,7 +268,7 @@
     </section>
 
     <footer class="resume-foot">
-      <p>Every metric above is measured against live applications or repositories. Verified 25 November 2026.</p>
+      <p>Every metric above is measured against live applications or repositories. Verified 7 December 2026.</p>
       <p><a href="index.html">Full interactive portfolio &rarr;</a></p>
     </footer>
 

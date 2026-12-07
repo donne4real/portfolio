@@ -5,7 +5,7 @@
      - Technical (default, optimized for AI/ML hiring managers)
      - Plain English (accessible non-technical descriptions)
 
-   VERIFIED 25 Nov 2026 against live Cloudflare apps and repos.
+   VERIFIED 7 Dec 2026 against live Cloudflare, Streamlit, App Store & Play apps.
    ============================================================ */
 
 const CATEGORIES = [
@@ -205,26 +205,27 @@ const PROJECTS = [
     id: "bible-app",
     category: "faith",
     title: "Bible in African Languages",
-    kind: "Offline-first PWA & Android app",
+    kind: "Offline-first iOS, Android & web app",
     status: "live",
     featured: true,
     preview: "assets/previews/bible.webp",
-    descTech: "React 19 + TypeScript + Capacitor Android/web reader bundling 19 of 22 translations offline (Yorùbá, Igbo, Hausa, Twi, Pidgin, Swahili, Amharic, Arabic RTL & more), side-by-side interlinear view, Cloudflare Workers + D1 sync, and 45 automated Jest tests.",
-    descPlain: "Read the Bible in 22 African and world languages — 19 of them with no internet connection at all. Includes side-by-side comparison, 4 reading plans, WhatsApp share cards, and a Google Play Android app that collects zero user data.",
+    descTech: "React 19 + TypeScript + Capacitor v2.4.3 app live on iOS App Store, Google Play & Web — bundling 19 of 22 translations offline (Yorùbá, Igbo, Hausa, Twi, Pidgin, Swahili, Amharic, Arabic RTL & more), 4-way interlinear view, Cloudflare Workers + D1 sync, and 45 automated Jest tests.",
+    descPlain: "Read the Bible in 22 African and world languages — 19 of them with no internet connection at all. Live on iOS App Store, Google Play and Web with side-by-side comparison, 4 reading plans, WhatsApp share cards, and zero user tracking.",
     architecture: {
       problem: "African-language Bible apps frequently require constant connectivity, bloat device storage, or monetize via invasive trackers.",
-      constraints: "Must run offline on low-end Android phones while supporting 22 translations (including Arabic RTL) and optional cross-device sync.",
-      tradeoff: "Bundles 19 public-domain JSON corpora with an LRU chapter cache on-device; keeps licensed APIs + Cloudflare D1 JWT/PBKDF2 sync strictly opt-in.",
-      outcome: "50+ Google Play downloads, zero data collection, 45 passing Jest tests and instant offline chapter switching."
+      constraints: "Must run offline across iOS, low-end Android phones and Web while supporting 22 translations (including Arabic RTL) and optional cross-device sync.",
+      tradeoff: "Bundles 19 public-domain JSON corpora with an LRU chapter cache on-device via Capacitor; keeps licensed APIs + Cloudflare D1 JWT/PBKDF2 sync strictly opt-in.",
+      outcome: "Shipped v2.4.3 live on Apple App Store, Google Play (50+ downloads) & Web — zero data collection, 45 passing Jest tests and instant offline chapter switching."
     },
-    tags: ["React", "TypeScript", "Tailwind", "Cloudflare Workers", "Cloudflare D1", "Capacitor", "Jest"],
+    tags: ["React", "TypeScript", "Tailwind", "Cloudflare Workers", "Cloudflare D1", "Capacitor", "iOS", "Jest"],
     metrics: [
+      ["Platforms", "iOS, Android & Web"],
       ["Translations", "22 (19 offline)"],
-      ["Google Play", "50+ downloads"],
       ["Automated tests", "45 passing"]
     ],
     links: [
       { label: "Web app", href: "https://bible.leyesapps.com", external: true },
+      { label: "App Store (iOS)", href: "https://apps.apple.com/us/app/bible-in-african-languages/id6837424423", external: true },
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wordupafrica.biblereader", external: true },
       { label: "Store page", href: "https://wordup.leyesapps.com", external: true },
       { label: "Repository", href: "https://github.com/donne4real/bible-app" }
@@ -379,6 +380,33 @@ const PROJECTS = [
 
   /* ---------- EDUCATION & MEDIA ---------- */
   {
+    id: "netflix-explorer",
+    category: "learning",
+    title: "Netflix Explorer",
+    kind: "Global 70-country catalog & NLP discovery app",
+    status: "live",
+    featured: true,
+    preview: "assets/previews/netflix-explorer.webp",
+    descTech: "Streamlit + Plotly app exploring Netflix across 70 countries via Streaming Availability v4 & TMDB APIs: deterministic zero-key NLP Mood Search, interactive choropleth global availability map, two-country catalog diff, Nollywood/origin-country discovery, lazy YouTube trailers, 15-min cache bucketing, cloud-safe watchlist JSON backup, and 27 pytest + AppTest CI checks.",
+    descPlain: "Explore what's streaming on Netflix across 70 countries. Search by plain-English mood (like 'cozy Nigerian comedy under 2 hours'), view interactive world availability maps, compare two countries' catalogs side-by-side, discover Nollywood & K-drama hits, watch trailers, and export a private watchlist.",
+    architecture: {
+      problem: "Netflix has no public API, free catalog APIs enforce tight daily quotas, and standard filters can't discover regional cinema like Nollywood or compare catalogs across countries.",
+      constraints: "Must protect free-tier API quotas across concurrent visitors, isolate watchlists on shared Streamlit Cloud hosting, and deliver fast parallel lookups.",
+      tradeoff: "Paired 15-minute cache-bucketed timestamps and thread-local HTTP sessions with a zero-key deterministic NLP parser, TMDB cross-referencing, and session-scoped JSON watchlists.",
+      outcome: "70/70 country world map coverage, 7 discovery tools live on Streamlit Community Cloud, and 27 automated pytest + headless AppTest UI checks in GitHub Actions CI."
+    },
+    tags: ["Python", "Streamlit", "Plotly", "TMDB API", "NLP", "pytest", "GitHub Actions"],
+    metrics: [
+      ["Coverage", "70 Netflix countries"],
+      ["Discovery tools", "7 (NLP, Map, Diff)"],
+      ["CI test suite", "27 pytest + AppTest"]
+    ],
+    links: [
+      { label: "Live", href: "https://netflix-explorer-donne4real.streamlit.app/", external: true },
+      { label: "Repository", href: "https://github.com/donne4real/netflix-explorer" }
+    ]
+  },
+  {
     id: "exam-prep-ng",
     category: "learning",
     title: "Exam Prep NG",
@@ -485,16 +513,24 @@ const PROJECTS = [
     kind: "Zero-dependency offline browser office suite",
     status: "live",
     featured: true,
-    descTech: "Complete offline PWA + 6.5 MB single-file standalone HTML office suite built for locked-down machines: Writer (.docx/.pdf), Calc (1000×100 grid, 70+ formulas, .xlsx), Impress (16:9 .pptx), Text, PDF tools (merge/split/sign) and GFM Markdown.",
-    descPlain: "Six office apps — Writer, Spreadsheets, Slides, Text, PDF tools and Markdown — running completely offline in a single browser tab with nothing to install and no admin rights needed.",
-    tags: ["JavaScript", "PWA", "Offline", "PDF", "XLSX/DOCX"],
+    preview: "assets/previews/pocketoffice.webp",
+    descTech: "Complete offline PWA + 6.2 MB single-file standalone HTML office suite (v2.1) for locked-down PCs: Writer (.docx/.pdf), Calc (1000×100 grid, 96 Excel functions, .xlsx), Impress (16:9 .pptx), Text, PDF tools and GFM Markdown — hardened with CSP/DOMPurify and backed by 145 CI checks (68 Node unit + 77 raw CDP browser checks).",
+    descPlain: "Six office apps — Writer, Spreadsheets (96 Excel functions), Slides, Text, PDF tools and Markdown — running completely offline in a single browser tab with nothing to install, no admin rights needed, and 145 automated quality checks.",
+    architecture: {
+      problem: "Locked-down enterprise and school PCs block installers and portable .exe files via AppLocker while restricting internet access.",
+      constraints: "Zero admin rights, zero npm/bundler dependencies, must even run from file:// USB drives without ES-module CORS failures.",
+      tradeoff: "Built classic-script vanilla JS with locally vendored libraries, a pure 96-function Calc parser, lazy module loading, CSP/DOMPurify hardening, and a custom raw Chrome DevTools Protocol (CDP) test runner.",
+      outcome: "6 full multi-tabbed office apps in a 6.2 MB standalone HTML build with 145 automated CI checks (68 Node unit + 77 headless Chromium CDP checks)."
+    },
+    tags: ["JavaScript", "PWA", "Offline", "PDF", "XLSX/DOCX", "CDP", "GitHub Actions"],
     metrics: [
-      ["Tools included", "6 full apps"],
-      ["Calc formulas", "70+ functions"],
-      ["Standalone file", "6.5 MB offline HTML"]
+      ["Tools & formulas", "6 apps · 96 functions"],
+      ["CI test suite", "145 (68 unit + 77 CDP)"],
+      ["Standalone file", "6.2 MB offline HTML"]
     ],
     links: [
       { label: "Live", href: "https://donne4real.github.io/PocketOffice/", external: true },
+      { label: "Case study", href: "notes/pocketoffice-zero-dep.html" },
       { label: "Repository", href: "https://github.com/donne4real/PocketOffice" }
     ]
   },
@@ -581,12 +617,19 @@ const DEMOS = [
   },
   {
     name: "Bible in African Languages",
-    desc: "22 translations (19 offline), side-by-side comparison, reading plans & Google Play Android app (50+ downloads, zero tracking).",
+    desc: "22 translations (19 offline), 4-way interlinear comparison, reading plans — live on iOS App Store, Google Play & Web (v2.4.3, zero tracking).",
     links: [
       { label: "Web app", href: "https://bible.leyesapps.com" },
+      { label: "App Store (iOS)", href: "https://apps.apple.com/us/app/bible-in-african-languages/id6837424423" },
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wordupafrica.biblereader" },
       { label: "Store page", href: "https://wordup.leyesapps.com" }
     ],
+    state: "up"
+  },
+  {
+    name: "Netflix Explorer",
+    url: "https://netflix-explorer-donne4real.streamlit.app/",
+    desc: "70-country Netflix discovery with zero-key NLP mood search, Plotly world availability map, two-country catalog diff, Nollywood origin finder & trailers.",
     state: "up"
   },
   {
@@ -622,7 +665,7 @@ const DEMOS = [
   {
     name: "PocketOffice",
     url: "https://donne4real.github.io/PocketOffice/",
-    desc: "Offline browser office suite: Writer, Calc (70+ formulas), Impress, Text, PDF tools & Markdown.",
+    desc: "Zero-dependency offline browser office suite v2.1: Writer, Calc (96 Excel functions), Impress, Text, PDF tools & Markdown — 145 CI checks.",
     state: "up"
   },
   {
@@ -672,9 +715,9 @@ const DEMOS = [
 /* ---------- HEADLINE STATS (all verified) ---------- */
 const STATS = [
   { value: "−60.6 pts", label: "Yorùbá WER reduction",        note: "32.0% omniASR vs 92.6% Whisper v3 baseline" },
-  { value: "15",        label: "Live web & Play apps",        note: "13 public + 2 Cloudflare Zero Trust apps" },
+  { value: "16",        label: "Live web & mobile apps",      note: "14 public (Web, iOS, Play) + 2 Zero Trust" },
   { value: "14,475",    label: "CI-gated exam questions",     note: "1,800 pro certs + 12,675 WAEC/NECO/JAMB" },
-  { value: "22",        label: "Active shipped systems",      note: "Plus 11 legacy finance tools consolidated into 1" }
+  { value: "24",        label: "Active shipped systems",      note: "Plus 11 legacy finance tools consolidated into 1" }
 ];
 
 /* ---------- WRITING & CASE STUDIES (hosted on leyeajibola.com) ---------- */
@@ -704,6 +747,15 @@ const WRITING = [
     links: [
       { label: "Read case study", href: "notes/offline-first-africa.html" },
       { label: "Live apps", href: "#demos" }
+    ]
+  },
+  {
+    title: "Building a Zero-Dependency Offline Office Suite for Locked-Down PCs",
+    kind: "Systems engineering · 4 min read",
+    desc: "How AppLocker and air-gapped constraints shaped PocketOffice v2.1: 6 multi-tabbed apps, a pure 96-function Excel engine, CSP/DOMPurify hardening and 145 Node + raw CDP CI checks.",
+    links: [
+      { label: "Read case study", href: "notes/pocketoffice-zero-dep.html" },
+      { label: "Repo", href: "https://github.com/donne4real/PocketOffice", external: true }
     ]
   }
 ];
