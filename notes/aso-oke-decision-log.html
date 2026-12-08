@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://leyeajibola.com/notes/aso-oke-decision-log">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Why I Threw Away My 8-Epoch Whisper LoRA Fine-Tune">
-<meta property="og:description" content="Pre-registered evaluation gates, FLEURS 100%-male audit findings, ZeroGPU fp16 latency optimization (7.4s → 1.99s) and transparent model cards on Aso Oke.">
+<meta property="og:description" content="Pre-registered evaluation gates, FLEURS 100%-male audit findings, a translation adapter retired for adding nothing, and transparent model cards on Aso Oke.">
 <meta property="og:image" content="https://leyeajibola.com/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://leyeajibola.com/assets/og-card.png">
@@ -115,25 +115,31 @@
 
     <h2>4. Licence audits &amp; honest translation tradeoffs</h2>
     <p>
-      In Week 1, a commercial licence audit caught a translation model restriction that would have permanently
-      blocked charging for the product if discovered at launch. Swapping early to <code>google/madlad400-3b-mt</code>
-      with a custom MAFAND LoRA adapter (published at
-      <a href="https://huggingface.co/donne4real/aso-oke-madlad-lora" target="_blank" rel="noopener">donne4real/aso-oke-madlad-lora</a>)
-      kept the entire stack commercially clean.
+      In Week 1, a licence audit caught a translation model restriction that would have permanently
+      blocked charging for the product if discovered at launch. The first answer was
+      <code>google/madlad400-3b-mt</code> plus a MAFAND LoRA adapter of my own — published at
+      <a href="https://huggingface.co/donne4real/aso-oke-madlad-lora" target="_blank" rel="noopener">donne4real/aso-oke-madlad-lora</a>,
+      and kept as the record of how the decision was reached.
     </p>
     <p>
-      On inference speed, early runs hit <strong>7.4s p95</strong> against a 3-second latency target. Merging the
-      LoRA adapter weights in <code>fp16</code> on Hugging Face ZeroGPU brought p95 latency down to
-      <strong>1.99s</strong> (<code>yo→en</code>) and <strong>2.51s</strong> (<code>en→yo</code>) — a <strong>3.7× speedup</strong>
-      — paired with a 52-entry proper-noun post-processing glossary.
+      <strong>Then I measured that adapter against two off-the-shelf models and retired it.</strong> It
+      added almost nothing: mean chrF 27.8 against 28.0 for the untuned base model and 41.6 for
+      Meta's NLLB-200 3.3B (tone marks ignored), which became the translator instead. That model is
+      <strong>CC BY-NC</strong> — free to use, never in anything that makes money — so the tool ships
+      free and non-commercial, and the licence is stated on the app rather than assumed. The speed
+      work survived the switch: an earlier candidate had missed the 3-second gate at 7.4s p95, and
+      the model that ships answers <strong>0.84s</strong> (<code>yo→en</code>) and
+      <strong>1.35s</strong> (<code>en→yo</code>) p95 on ZeroGPU, with the 52-entry proper-noun
+      glossary behind it.
     </p>
 
     <div class="note-callout">
-      <p class="note-callout-title">Radical honesty on the translation quality gate</p>
+      <p class="note-callout-title">Radical honesty on translation quality</p>
       <p>
-        Translation BLEU currently measures <strong>11.7 / 8.0</strong> against a pre-registered 25-point gate.
-        Rather than hiding that gap or cherry-picking examples, Aso Oke launches on <strong>13 Dec 2026</strong>
-        with a visible quality disclaimer on translation while speech recognition ships at full confidence.
+        On the project's own 100 sentences, a blind reader judged <strong>68 of 100</strong> fine for
+        this translator — and <strong>89 of 100</strong> for Google Translate. Google is better, so
+        Aso Oke launches on <strong>13 Dec 2026</strong> with a visible quality disclaimer on
+        translation while speech recognition ships at full confidence.
       </p>
     </div>
 

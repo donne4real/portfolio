@@ -26,26 +26,26 @@ const FLAGSHIP = {
   summaryTech: [
     "Built end-to-end against pre-registered evaluation gates: a Unicode NFD diacritic normalizer (preserving tonal orthography like <code>ẹ</code> vs <code>e</code>, validated on 200 sentences), a licence-audited dataset pipeline, and documented kill criteria written <em>before</em> training began.",
     "The decisive engineering result was a disciplined reversal. An 8-epoch LoRA fine-tune of Whisper large-v3 reached <strong>61.4% WER</strong> — improving over Whisper's <strong>92.6%</strong> zero-shot baseline, yet still missing the pre-registered pass gate. Meta's Apache-2.0 <code>omniASR_LLM_1B</code> hit <strong>32.0% WER</strong> zero-shot on FLEURS test (817 clips) and <strong>27.7% WER</strong> on unseen community speakers, so I shipped it over my own fine-tune and logged the full tradeoff.",
-    "For translation, <code>madlad400-3b-mt</code> + a MAFAND LoRA adapter (merged <code>fp16</code> on Hugging Face ZeroGPU) cut inference to <strong>1.99s p95</strong> (<code>yo→en</code>) and <strong>2.51s p95</strong> (<code>en→yo</code>) with a 52-entry proper-noun glossary. Because BLEU (<strong>11.7 / 8.0</strong>) still trails its 25-point quality gate, translation ships transparently with a visible quality disclaimer rather than hiding the gap."
+    "For translation, I trained my own MAFAND LoRA adapter, then measured it against two off-the-shelf models and <strong>retired it</strong> — it added almost nothing measurable. The translator became Meta's NLLB-200 3.3B, used as released: <strong>41.6 mean chrF</strong> (tone marks ignored) on the project's own 100 sentences, <strong>0.84s / 1.35s p95</strong> on Hugging Face ZeroGPU (inside the 3-second gate), with a 52-entry proper-noun glossary. Google Translate is still stronger on the same sentences, so the app says so on its face rather than hiding the gap."
   ],
   summaryPlain: [
     "I measured the starting point first, then built against it: a text-cleaning tool that keeps Yorùbá tone marks intact (where <code>ẹ</code> and <code>e</code> are different letters, checked on 200 real sentences), a data pipeline where every source was checked for commercial licence rights before use, and a pass mark written down <em>before</em> any result existed.",
     "The most important outcome is the one that didn't go to plan. I trained the industry-standard speech model myself across eight rounds, and it still got <strong>61.4% of words wrong</strong> — missing the pass mark I'd set. A different open-licence model, used out of the box, reached <strong>32.0%</strong> (and <strong>27.7%</strong> on voices it had never heard). I shipped it instead of my own fine-tuned model and documented why.",
-    "For translation, an optimization pass brought response times down to <strong>1.99–2.51 seconds</strong> for 95% of requests. Accuracy (<strong>11.7 / 8.0 out of 100</strong> against a pass mark of 25) still falls short of the bar I set, so the translator launches with an honest, visible disclaimer instead of pretending to be finished."
+    "For translation, I trained my own adapter, measured it against the off-the-shelf models, and threw it away because it barely improved on them. The model that ships answers 95% of requests in <strong>0.84–1.35 seconds</strong> — inside the bar I set — and a blind reader judged <strong>68 of 100 sentences</strong> fine, against Google's 89 on the same sentences. So the translator launches with an honest, visible disclaimer instead of pretending to be finished."
   ],
   factsTech: [
     ["32.0% WER", "FLEURS Yorùbá test (817 clips) vs 92.6% Whisper large-v3 baseline (−60.6 pts)"],
     ["27.7% WER", "Unseen holdout speakers on 20-speaker community eval set"],
     ["32.8% WER", "Women's voices (measured separately after finding FLEURS val/test are 100% male)"],
-    ["1.99s / 2.51s", "p95 ZeroGPU fp16 merged inference latency (yo→en / en→yo)"],
-    ["11.7 / 8.0 BLEU", "Translation quality vs 25-point gate — shipped with visible disclaimer"]
+    ["0.84s / 1.35s", "p95 ZeroGPU inference latency (yo→en / en→yo) — inside the 3s gate"],
+    ["41.6 chrF", "Mean chrF, tone marks ignored, on the project's own 100 sentences — Google Translate is still ahead, and the app says so"]
   ],
   factsPlain: [
     ["32.0%", "Words wrong on an 817-clip test set — down 60.6 points from 92.6% for the best prior tool"],
     ["27.7%", "Words wrong on speakers the model had never heard before"],
     ["32.8%", "Words wrong on women's voices — measured separately because the standard benchmark is 100% male"],
-    ["1.99s / 2.51s", "Response time for 95% of translation requests (Yorùbá→English / English→Yorùbá)"],
-    ["11.7 / 8.0", "Translation quality score (out of 100, pass mark 25) — launched with an honest disclaimer"]
+    ["0.84s / 1.35s", "Response time for 95% of translation requests (Yorùbá→English / English→Yorùbá) — inside the bar I set"],
+    ["68 of 100", "Sentences a blind reader judged fine — Google Translate scores 89 on the same sentences, so the app says so"]
   ],
   benchmarks: [
     { label: "Whisper large-v3 (zero-shot baseline)", value: 92.6, tone: "bad",  note: "Baseline" },
@@ -55,7 +55,7 @@ const FLAGSHIP = {
     { label: "omniASR_LLM_1B (unseen speakers)",      value: 27.7, tone: "ship", note: "Holdout" }
   ],
   stack: [
-    "Python", "PyTorch", "LoRA / PEFT", "omniASR_LLM_1B", "MADLAD-400",
+    "Python", "PyTorch", "LoRA / PEFT", "omniASR_LLM_1B", "NLLB-200 3.3B",
     "Whisper large-v3", "Gradio 5", "HF ZeroGPU", "W&B", "Unicode NFD"
   ],
   discipline: [
@@ -91,20 +91,21 @@ const FLAGSHIP = {
     },
     {
       id: "latency",
-      label: "Latency Fix vs. BLEU Gate",
-      kicker: "ZeroGPU fp16 merged weights · MADLAD-400 + MAFAND LoRA",
-      summary: "Merging LoRA weights in fp16 cut p95 latency 3.7× (beating the 3s speed gate), while translation BLEU (11.7 / 8.0 vs 25 gate) ships transparently with a visible disclaimer.",
+      label: "Translation: Speed Passed, Quality Didn't",
+      kicker: "NLLB-200 3.3B · ZeroGPU beam 5 · one blind reader, 100 sentences",
+      summary: "A fair head-to-head retired my own MAFAND LoRA adapter — it added almost nothing measurable. The shipped model passes the 3-second speed gate (0.84s / 1.35s p95) and scores 41.6 mean chrF (tone marks ignored), but Google Translate is still ahead on the same 100 sentences, so the app ships with an explicit disclaimer.",
       cards: [
-        { tag: "Before fix",  tone: "warn", title: "Unmerged adapter",        metric: "7.40s p95", note: "Missed 3s latency gate on hosted GPU." },
-        { tag: "After fp16",  tone: "ship", title: "Merged ZeroGPU fp16",     metric: "1.99s / 2.51s", note: "p95 latency (yo→en / en→yo) + 52-entry proper-noun glossary." },
-        { tag: "Honest gap",  tone: "bad",  title: "Translation quality",     metric: "11.7 / 8.0 BLEU", note: "Below 25-pt gate — launches with explicit UI disclaimer." }
+        { tag: "Speed gate",  tone: "ship", title: "Inside the 3s gate",    metric: "0.84s / 1.35s p95", note: "ZeroGPU, beam 5, both directions." },
+        { tag: "Quality",      tone: "warn", title: "Blind human read",     metric: "41.6 mean chrF",    note: "Own 100 sentences, tone marks ignored, vs a native speaker's translations." },
+        { tag: "Honest gap",   tone: "bad",  title: "Google is ahead",      metric: "68 vs 89 of 100",  note: "Same sentences, same reader — the app's disclaimer says so." }
       ]
     }
   ],
   links: [
     { label: "View repository", href: "https://github.com/donne4real/aso-oke", primary: true },
     { label: "Read decision log", href: "notes/aso-oke-decision-log.html" },
-    { label: "Hugging Face adapter", href: "https://huggingface.co/donne4real/aso-oke-madlad-lora", external: true }
+    { label: "Project documents", href: "https://github.com/donne4real/aso-oke/blob/main/docs/README.md", external: true },
+    { label: "Retired LoRA adapter", href: "https://huggingface.co/donne4real/aso-oke-madlad-lora", external: true }
   ]
 };
 
@@ -725,7 +726,7 @@ const WRITING = [
   {
     title: "Why I Threw Away My 8-Epoch Whisper LoRA Fine-Tune",
     kind: "Case study · 4 min read",
-    desc: "How pre-registered evaluation gates, discovering FLEURS Yorùbá is 100% male, Week-1 licence audits, and ZeroGPU fp16 merging shaped Aso Oke.",
+    desc: "How pre-registered evaluation gates, discovering FLEURS Yorùbá is 100% male, Week-1 licence audits, and retiring my own translation adapter shaped Aso Oke.",
     links: [
       { label: "Read case study", href: "notes/aso-oke-decision-log.html" },
       { label: "Repo", href: "https://github.com/donne4real/aso-oke", external: true }
@@ -766,7 +767,7 @@ const GLOSSARY = [
   ["Fine-tuning / LoRA", "Teaching an existing AI model extra lessons on targeted data instead of training from scratch."],
   ["Pre-registered gate", "A pass mark written down before experiments start, so the result — not opinion — decides what ships."],
   ["Latency (p95)", "How long the slowest 1-in-20 requests take. Lower is faster; 95% of requests beat this time."],
-  ["BLEU score", "Standard 0–100 benchmark measuring how closely machine translation matches human reference text."],
+  ["chrF score", "Character overlap with a correct human translation, 0–100. Higher is better — the translation-quality score used here."],
   ["Local / on-device AI", "Running a model directly on your computer so private files never leave your machine."],
   ["Offline-first (PWA)", "Web apps that install like native apps and keep working with zero internet connection."],
   ["CI/CD & TDD", "Automated test suites that run on every code change so broken releases cannot go live."],
