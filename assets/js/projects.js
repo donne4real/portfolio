@@ -298,24 +298,24 @@ const PROJECTS = [
     id: "catalyst-radar",
     category: "finance",
     title: "Catalyst Radar",
-    kind: "News & SEC filings event system with a published backtest",
+    kind: "Morning Action Board, SEC signals & walk-forward event backtester",
     status: "live",
     featured: true,
-    descTech: "Reads the previous day's financial headlines (Google News RSS) and SEC 8-K filings (EDGAR) for the S&P 100, uses a language model to extract which company an event affects and in which direction, gates every extraction through two deterministic guards (the ticker must be on the watchlist, the quoted sentence must appear verbatim in the source), then joins the flagged stocks to 1,026,850 daily price bars and measures the result against four baselines on a held-out window it was never tuned on. Published result: the learned ranker returned +6.0 bps over one day (95% interval −3.0 to +15.4, permutation p = 0.21) and +24.3 bps over five days (+2.9 to +45.2, p = 0.13) — ahead of every baseline, and not statistically established, so it is published as a null. 229 pytest tests, including a power check that recovers a planted edge in synthetic data and reports a null when there is not one.",
-    descPlain: "Every morning it reads yesterday's financial news and the official SEC filings for the 100 biggest listed US companies, works out what happened and which company it affects, then checks whether the stocks it flagged really moved. Two fixed rules stop it publishing anything it made up, and it measures itself against four simpler strategies on seven years it was never tuned on. The honest answer right now is that it does not beat them by a margin you can trust — so the page says exactly that, with the numbers, instead of hiding it.",
+    descTech: "Daily equity catalyst pipeline for the S&P 100 (with S&P 400 MidCap and S&P 900 snapshots ready): ingests SEC 8-K filings with automatic Exhibit 99.1 earnings press-release parsing, Form 4 open-market insider purchases (issuer-CIK guarded), Schedule 13D activist stakes, S-3/424B5 dilution alerts, and Google News RSS headlines (SEO/retail-churn domains demoted). Extracts structured catalysts via Gemini + Qwen 2.5 7B (HF ZeroGPU ablation) behind two deterministic guards (watchlist ticker + verbatim quote), joins daily OHLCV context (SMA20/50/200, ATR-14, RVOL, RSI-14, 5d RS, SPY regime) and live pre-market gap guards (--live-quotes), and produces a conviction-ranked Morning Action Board (0–5 setups with 1.5× ATR stop & 2:1 target) audited forward in a simulated Paper-Trade Ledger (55 closed trades, +55.4 bps avg net excess vs SPY after 10 bps slippage). On the 2020–2026 held-out filings backtest (vs B0–B4), 1-day filings remain a null (+6.0 bps, p = 0.214), while the 5-day selective GBDT ranker (SYS-SELECTIVE: 60 depth-2 trees on 34 Catalyst×Market features, ATR-norm target, inner-train abstention on 72.8% of days) returns +30.0 bps net of 10 bps slippage (+40.0 bps gross, 95% CI −5.0 to +64.6, weekly block-permutation p = 0.031). 340 pytest tests including planted-edge and planted-interaction synthetic power checks.",
+    descPlain: "Every trading morning it reads financial news and official SEC filings — earnings press releases, insider buys, activist stakes, and share-dilution alerts — for the 100 largest US stocks, filters out noise and recaps, checks each stock's price trend and live pre-market move, and surfaces at most five setups with clear risk levels. It tracks those setups in a simulated paper-trade ledger and tests its own scoring against five simpler strategies over seven held-out years. One-day moves are still indistinguishable from noise, while waiting for the highest-conviction five-day setups shows a modest selective edge after trading costs — and every null, slippage cost, and wide interval is published on the page.",
     architecture: {
-      problem: "News and filings move stocks every day, but nothing says which events actually carried information — and most published claims of predictive power are never measured against a baseline at all.",
-      constraints: "No server budget and a free-only source set (SEC EDGAR, Google News RSS, a keyless price API); the language model must run on a free tier; and a published number must be reproducible from the repository alone, on any machine, without this laptop.",
-      tradeoff: "The filings channel takes its event types from the SEC's own item codes — so the corpus stays stable and the language model is not in that loop — while the headline channel carries the model and is published as a preview until it has enough history to measure. The harness refuses to fit below 200 measurable training events, and never tunes on the window it reports.",
-      outcome: "35,982 filings, 35,820 measured event-returns, and a published null: the ranking is ahead of every baseline and none of the gap is established. The page computes nothing itself, so it cannot disagree with the repository."
+      problem: "News dumps and passive event feeds flood traders with recaps and stale chatter without price structure, invalidation levels, or honest measurement against baselines and trading costs.",
+      constraints: "Zero server budget and free-only keyless sources (SEC EDGAR, Google News RSS, Yahoo chart/pre-market quotes); free-tier LLM extraction with zero-request incremental replay; static Cloudflare Pages dashboard reading committed JSON feeds with monotonic count floors.",
+      tradeoff: "Strict zero-lookahead separation: the 22-year backtest fits and tunes abstention thresholds on 2004–2019 (chronological 75/25 inner split) and reports on 2020–2026 net of 10 bps slippage; live setups cap Actionable Longs at 5, block sell-the-news drops (<= −2.5%), and log every fill in a committed Paper-Trade Ledger.",
+      outcome: "35,982 8-K filings, live Form 4/13D/dilution signals, 1,026,850+ price bars, 55 closed paper trades (+55.4 bps avg net excess vs SPY), and a 5-day selective backtest edge (+30.0 bps net, block p = 0.031) published alongside the 1-day null (+6.0 bps, p = 0.214). Mon–Fri market-aligned CI deploys 7 JSON feeds to radar.leyesapps.com."
     },
-    tags: ["Python", "LLM Extraction", "SEC EDGAR", "Backtesting", "Cloudflare Pages", "GitHub Actions", "pytest"],
+    tags: ["Python", "LLM Extraction", "SEC EDGAR", "GBDT / NumPy", "Backtesting", "Cloudflare Pages", "GitHub Actions", "pytest"],
     metrics: [
-      ["Filings collected", "35,982 SEC 8-Ks, 1994–2026"],
-      ["Events measured", "35,820 event-returns vs the index"],
-      ["Held-out window", "2020–2026, never tuned on"],
-      ["Published result", "+6.0 bps over 1 day, p = 0.21 — a null"],
-      ["Automated tests", "229 pytest passing"]
+      ["Filings & signals", "35,982 8-Ks + Form 4 / 13D / dilution"],
+      ["5-day selective test", "+30.0 bps net (block p = 0.031, 27% days)"],
+      ["1-day test", "+6.0 bps (p = 0.214 — still a null)"],
+      ["Paper-trade ledger", "55 closed · +55.4 bps avg vs SPY"],
+      ["Automated tests", "340 pytest tests (incl. power checks)"]
     ],
     links: [
       { label: "Live", href: "https://radar.leyesapps.com", external: true },
@@ -696,7 +696,7 @@ const DEMOS = [
   {
     name: "Catalyst Radar",
     url: "https://radar.leyesapps.com",
-    desc: "Reads the day's financial news and SEC filings for the S&P 100, extracts the events, then measures whether the flagged stocks actually moved — and publishes the result even when it is a null.",
+    desc: "Daily Morning Action Board, SEC Form 4/13D/dilution signals, live pre-market gap guards, simulated paper-trade ledger, and a 22-year walk-forward backtest — with every null and slippage cost published.",
     state: "up"
   },
   {
