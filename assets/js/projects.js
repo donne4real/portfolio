@@ -298,27 +298,28 @@ const PROJECTS = [
     id: "catalyst-radar",
     category: "finance",
     title: "Catalyst Radar",
-    kind: "Morning Action Board, SEC signals & walk-forward event backtester",
+    kind: "US equities catalyst scanner, trading cockpit & walk-forward backtester",
     status: "live",
     featured: true,
-    descTech: "Daily equity catalyst pipeline for the S&P 100 (with S&P 400 MidCap and S&P 900 snapshots ready): ingests SEC 8-K filings with automatic Exhibit 99.1 earnings press-release parsing, Form 4 open-market insider purchases (issuer-CIK guarded), Schedule 13D activist stakes, S-3/424B5 dilution alerts, and Google News RSS headlines (SEO/retail-churn domains demoted). Extracts structured catalysts via Gemini + Qwen 2.5 7B (HF ZeroGPU ablation) behind two deterministic guards (watchlist ticker + verbatim quote), joins daily OHLCV context (SMA20/50/200, ATR-14, RVOL, RSI-14, 5d RS, SPY regime) and live pre-market gap guards (--live-quotes), and produces a conviction-ranked Morning Action Board (0–5 setups with 1.5× ATR stop & 2:1 target) audited forward in a simulated Paper-Trade Ledger (55 closed trades, +55.4 bps avg net excess vs SPY after 10 bps slippage). On the 2020–2026 held-out filings backtest (vs B0–B4), 1-day filings remain a null (+6.0 bps, p = 0.214), while the 5-day selective GBDT ranker (SYS-SELECTIVE: 60 depth-2 trees on 34 Catalyst×Market features, ATR-norm target, inner-train abstention on 72.8% of days) returns +30.0 bps net of 10 bps slippage (+40.0 bps gross, 95% CI −5.0 to +64.6, weekly block-permutation p = 0.031). 340 pytest tests including planted-edge and planted-interaction synthetic power checks.",
-    descPlain: "Every trading morning it reads financial news and official SEC filings — earnings press releases, insider buys, activist stakes, and share-dilution alerts — for the 100 largest US stocks, filters out noise and recaps, checks each stock's price trend and live pre-market move, and surfaces at most five setups with clear risk levels. It tracks those setups in a simulated paper-trade ledger and tests its own scoring against five simpler strategies over seven held-out years. One-day moves are still indistinguishable from noise, while waiting for the highest-conviction five-day setups shows a modest selective edge after trading costs — and every null, slippage cost, and wide interval is published on the page.",
+    descTech: "Event-first US equities catalyst scanner covering all ~6,000+ listed US stocks via an SEC EDGAR EFTS firehose (8-K/Exhibit 99.1 earnings press releases, Form 4 open-market insider buys with issuer-CIK guard, Schedule 13D activists, S-3/424B5/424B3/S-1 dilution alerts), GlobeNewswire & FDA primary wires, S&P 100 core + S&P 400 MidCap news, and a custom personal watchlist. Applies deterministic upstream pre-LLM noise triage before Gemini + Qwen 2.5 7B (HF ZeroGPU ablation) extraction behind two guards, enforces a small-cap/biotech liquidity floor ($3 / $2M avg dollar vol / $150M cap) and hard offering veto, joins OHLCV structure and ATR-relative live pre-market/after-hours gap guards, runs Stage-2 Gemini Deep Catalyst Briefs (Grade A/B/C) on shortlisted setups, and renders Plain-English Buy/Wait/Avoid verdicts inside a browser-private Personal Trading Cockpit (localStorage Position Sizer, My Holdings Risk Alerts, Cap-Tier/Signal filters, Sector Concentration Warnings, and ntfy/Discord/Telegram push alerts). Simulated Paper-Trade Ledger tracks 76 trades (56 closed, +57.3 bps avg net excess vs SPY, segmented by cap tier & signal source); 22-year held-out backtest publishes both the 1-day null (+6.0 bps, p = 0.214) and 5-day SYS-SELECTIVE GBDT abstention result (+30.0 bps net of 10 bps slippage, block-permutation p = 0.031). 349 pytest tests including synthetic power checks.",
+    descPlain: "Every trading morning it scans the entire US stock market — official SEC filings, insider buys, activist stakes, share-dilution alerts, press-release wires, and S&P 100/400 news — strips out clickbait and recaps, checks each stock's price trend, liquidity, and live pre-market move, and gives every card a plain-English Buy, Wait, or Stay Away verdict with a private browser-only position sizer and holdings risk alerts. It also tracks its own calls in a simulated paper-trade ledger and tests itself over seven held-out years against five simpler strategies — publishing both the one-day null and the modest five-day selective edge transparently.",
     architecture: {
-      problem: "News dumps and passive event feeds flood traders with recaps and stale chatter without price structure, invalidation levels, or honest measurement against baselines and trading costs.",
-      constraints: "Zero server budget and free-only keyless sources (SEC EDGAR, Google News RSS, Yahoo chart/pre-market quotes); free-tier LLM extraction with zero-request incremental replay; static Cloudflare Pages dashboard reading committed JSON feeds with monotonic count floors.",
-      tradeoff: "Strict zero-lookahead separation: the 22-year backtest fits and tunes abstention thresholds on 2004–2019 (chronological 75/25 inner split) and reports on 2020–2026 net of 10 bps slippage; live setups cap Actionable Longs at 5, block sell-the-news drops (<= −2.5%), and log every fill in a committed Paper-Trade Ledger.",
-      outcome: "35,982 8-K filings, live Form 4/13D/dilution signals, 1,026,850+ price bars, 55 closed paper trades (+55.4 bps avg net excess vs SPY), and a 5-day selective backtest edge (+30.0 bps net, block p = 0.031) published alongside the 1-day null (+6.0 bps, p = 0.214). Mon–Fri market-aligned CI deploys 7 JSON feeds to radar.leyesapps.com."
+      problem: "News dumps flood traders with mega-cap recaps and small-cap dilution traps without price structure, liquidity checks, clear Buy/Wait/Avoid verdicts, or honest measurement against baselines and trading costs.",
+      constraints: "Zero server budget and free-only keyless sources (SEC EFTS firehose, GlobeNewswire/FDA RSS, Google News RSS, Yahoo chart/live quotes); upstream pre-LLM triage + on-demand OHLCV fetches keep full US market coverage under 12 minutes in CI on free-tier Gemini; private position sizing & holdings stay 100% in browser localStorage.",
+      tradeoff: "Strict zero-lookahead separation: the 22-year backtest fits and tunes abstention thresholds on 2004–2019 (chronological 75/25 inner split) and reports on 2020–2026 net of 10 bps slippage; live setups enforce a $3/$2M/$150M floor, auto-halve sizing (0.5×) in Defensive SPY regimes or >10% ATR biotechs, and log every fill in a committed Paper-Trade Ledger segmented by cap tier and signal source.",
+      outcome: "169+ active tickers across Mega/Mid/Small-Cap Discovery, 35,982+ 8-K filings, live Form 4 insider buys & 184+ dilution alerts, 8/8 Stage-2 Deep Catalyst Briefs, 56 closed paper trades (+57.3 bps avg net excess vs SPY), and a 5-day selective backtest edge (+30.0 bps net, block p = 0.031) beside the 1-day null (+6.0 bps, p = 0.214). Mon–Fri CI deploys 7 JSON feeds + on-site user guide to radar.leyesapps.com."
     },
     tags: ["Python", "LLM Extraction", "SEC EDGAR", "GBDT / NumPy", "Backtesting", "Cloudflare Pages", "GitHub Actions", "pytest"],
     metrics: [
-      ["Filings & signals", "35,982 8-Ks + Form 4 / 13D / dilution"],
+      ["Market coverage", "US-wide SEC firehose + S&P 100/400 + wires"],
       ["5-day selective test", "+30.0 bps net (block p = 0.031, 27% days)"],
       ["1-day test", "+6.0 bps (p = 0.214 — still a null)"],
-      ["Paper-trade ledger", "55 closed · +55.4 bps avg vs SPY"],
-      ["Automated tests", "340 pytest tests (incl. power checks)"]
+      ["Paper-trade ledger", "56 closed · +57.3 bps avg vs SPY"],
+      ["Automated tests", "349 pytest tests (incl. power checks)"]
     ],
     links: [
       { label: "Live", href: "https://radar.leyesapps.com", external: true },
+      { label: "User Guide", href: "https://github.com/donne4real/catalyst-radar/blob/main/USER-GUIDE.md" },
       { label: "Repository", href: "https://github.com/donne4real/catalyst-radar" }
     ]
   },
@@ -696,7 +697,7 @@ const DEMOS = [
   {
     name: "Catalyst Radar",
     url: "https://radar.leyesapps.com",
-    desc: "Daily Morning Action Board, SEC Form 4/13D/dilution signals, live pre-market gap guards, simulated paper-trade ledger, and a 22-year walk-forward backtest — with every null and slippage cost published.",
+    desc: "US market-wide catalyst scanner (SEC firehose, Form 4 insider buys, wires, S&P 100/400), plain-English Buy/Wait/Avoid verdicts, browser-private Position Sizer, Stage-2 Deep Briefs, paper-trade ledger, and 22-year walk-forward backtest.",
     state: "up"
   },
   {
