@@ -24,24 +24,24 @@ const FLAGSHIP = {
   subtitlePlain: "Yorùbá speech-to-text & translation · Solo, built in public on a $400 budget",
   summaryTech: [
     "Built end-to-end against pre-registered evaluation gates: a Unicode NFD diacritic normalizer (preserving tonal orthography like <code>ẹ</code> vs <code>e</code>, validated on 200 sentences), a licence-audited dataset pipeline, and documented kill criteria written <em>before</em> training began.",
-    "The decisive engineering result was a disciplined reversal. An 8-epoch LoRA fine-tune of Whisper large-v3 reached <strong>61.4% WER</strong> — improving over Whisper's <strong>92.6%</strong> zero-shot baseline, yet still missing the pre-registered pass gate. Meta's Apache-2.0 <code>omniASR_LLM_1B</code> hit <strong>32.0% WER</strong> zero-shot on FLEURS test (817 clips) and <strong>27.7% WER</strong> on unseen community speakers, so I shipped it over my own fine-tune and logged the full tradeoff.",
+    "The decisive engineering result was a disciplined reversal. An 8-epoch LoRA fine-tune of Whisper large-v3 reached <strong>61.4% WER</strong> — improving over Whisper's <strong>92.6%</strong> zero-shot baseline, yet still missing the pre-registered pass gate. Meta's Apache-2.0 <code>omniASR_LLM_1B</code> hit <strong>32.0% WER</strong> zero-shot on FLEURS test (817 clips) and <strong>31.5% WER</strong> across a 20-speaker community set (60 clips; 27.7% on a 6-clip, 2-speaker unseen holdout), so I shipped it over my own fine-tune and logged the full tradeoff.",
     "For translation, I trained my own MAFAND LoRA adapter, then measured it against two off-the-shelf models and <strong>retired it</strong> — it added almost nothing measurable. The translator became Meta's NLLB-200 3.3B, used as released: <strong>41.6 mean chrF</strong> (tone marks ignored) on the project's own 100 sentences, <strong>0.84s / 1.35s p95</strong> on Hugging Face ZeroGPU (inside the 3-second gate), with a 52-entry proper-noun glossary. Google Translate is still stronger on the same sentences, so the app says so on its face rather than hiding the gap."
   ],
   summaryPlain: [
     "I measured the starting point first, then built against it: a text-cleaning tool that keeps Yorùbá tone marks intact (where <code>ẹ</code> and <code>e</code> are different letters, checked on 200 real sentences), a data pipeline where every source was checked for commercial licence rights before use, and a pass mark written down <em>before</em> any result existed.",
-    "The most important outcome is the one that didn't go to plan. I trained the industry-standard speech model myself across eight rounds, and it still got <strong>61.4% of words wrong</strong> — missing the pass mark I'd set. A different open-licence model, used out of the box, reached <strong>32.0%</strong> (and <strong>27.7%</strong> on voices it had never heard). I shipped it instead of my own fine-tuned model and documented why.",
+    "The most important outcome is the one that didn't go to plan. I trained the industry-standard speech model myself across eight rounds, and it still got <strong>61.4% of words wrong</strong> — missing the pass mark I'd set. A different open-licence model, used out of the box, reached <strong>32.0%</strong> (and <strong>31.5%</strong> across 20 community speakers; 27.7% on a tiny 6-clip holdout). I shipped it instead of my own fine-tuned model and documented why.",
     "For translation, I trained my own adapter, measured it against the off-the-shelf models, and threw it away because it barely improved on them. The model that ships answers 95% of requests in <strong>0.84–1.35 seconds</strong> — inside the bar I set — and a blind reader judged <strong>68 of 100 sentences</strong> fine, against Google's 89 on the same sentences. So the translator launches with an honest, visible disclaimer instead of pretending to be finished."
   ],
   factsTech: [
     ["32.0% WER", "FLEURS Yorùbá test (817 clips) vs 92.6% Whisper large-v3 baseline (−60.6 pts)"],
-    ["27.7% WER", "Unseen holdout speakers on 20-speaker community eval set"],
+    ["31.5% WER", "All 20 community speakers (60 clips). A separate 2-speaker, 6-clip unseen holdout scored 27.7% — too small to generalise from"],
     ["32.8% WER", "Women's voices (measured separately after finding FLEURS val/test are 100% male)"],
     ["0.84s / 1.35s", "p95 ZeroGPU inference latency (yo→en / en→yo) — inside the 3s gate"],
     ["41.6 chrF", "Mean chrF, tone marks ignored, on the project's own 100 sentences — Google Translate is still ahead, and the app says so"]
   ],
   factsPlain: [
     ["32.0%", "Words wrong on an 817-clip test set — down 60.6 points from 92.6% for the best prior tool"],
-    ["27.7%", "Words wrong on speakers the model had never heard before"],
+    ["31.5%", "Words wrong across 20 community speakers (60 clips); a tiny 6-clip unseen holdout scored 27.7%"],
     ["32.8%", "Words wrong on women's voices — measured separately because the standard benchmark is 100% male"],
     ["0.84s / 1.35s", "Response time for 95% of translation requests (Yorùbá→English / English→Yorùbá) — inside the bar I set"],
     ["68 of 100", "Sentences a blind reader judged fine — Google Translate scores 89 on the same sentences, so the app says so"]
@@ -51,7 +51,7 @@ const FLAGSHIP = {
     { label: "Whisper large-v3 + 8-epoch LoRA",       value: 61.4, tone: "warn", note: "Missed gate" },
     { label: "omniASR_LLM_1B (women's voices)",       value: 32.8, tone: "good", note: "Community eval" },
     { label: "omniASR_LLM_1B (FLEURS test, 817)",     value: 32.0, tone: "ship", note: "Shipped" },
-    { label: "omniASR_LLM_1B (unseen speakers)",      value: 27.7, tone: "ship", note: "Holdout" }
+    { label: "omniASR_LLM_1B (20 community speakers)",  value: 31.5, tone: "ship", note: "60 clips" }
   ],
   stack: [
     "Python", "PyTorch", "LoRA / PEFT", "omniASR_LLM_1B", "NLLB-200 3.3B",
@@ -60,7 +60,7 @@ const FLAGSHIP = {
   discipline: [
     "Pre-registered pass gates & kill criteria written before training",
     "Commercial licence audit on every model & dataset in Week 1",
-    "Gender-balanced & unseen-speaker community validation",
+    "Gender-aware community validation (20 speakers, 60 clips)",
     "Public decision log & honest model cards"
   ],
   proofTabs: [
@@ -79,7 +79,7 @@ const FLAGSHIP = {
       id: "tonal",
       label: "Subgroup & Tonal Audit",
       kicker: "Why public benchmarks + naive text normalization mislead",
-      summary: "Auditing FLEURS revealed val/test splits are 100% male. A 20-speaker community eval verified generalization (27.7% unseen speakers, 32.8% women's voices), paired with Unicode NFD normalization.",
+      summary: "Auditing FLEURS revealed val/test splits are 100% male. A 20-speaker community eval verified generalization (31.5% across all 20 speakers, 32.8% on women's voices; a 6-clip unseen holdout scored 27.7%), paired with Unicode NFD normalization.",
       sample: {
         source: "Real MAFAND corpus sample (corpus/v1.0-text-final.jsonl)",
         yoruba: "Mò ń fagi lé ètò náà.",
@@ -647,7 +647,7 @@ const WRITING = [
   {
     title: "Designing Offline-First AI & Apps for Low-Bandwidth Realities",
     kind: "Systems note · 3 min read",
-    desc: "Architectural patterns across 19-language offline Bible JSON bundles, 14,475 CI-validated exam questions, on-device ASR, and deterministic LLM guardrails.",
+    desc: "Architectural patterns across 19 offline Bible translation bundles, 14,475 CI-validated exam questions, on-device ASR, and deterministic LLM guardrails.",
     links: [
       { label: "Read case study", href: "notes/offline-first-africa.html" },
       { label: "Live apps", href: "#demos" }

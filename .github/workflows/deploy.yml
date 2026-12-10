@@ -20,9 +20,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Stage public site files only
+        run: |
+          mkdir dist
+          cp -r index.html resume.html 404.html favicon.svg robots.txt sitemap.xml _headers _redirects assets notes dist/
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=leye-ajibola --branch=main
+          command: pages deploy dist --project-name=leye-ajibola --branch=main

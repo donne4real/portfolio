@@ -98,7 +98,7 @@
           <tr><td>Whisper large-v3 (zero-shot)</td><td>FLEURS Yorùbá test (817 clips)</td><td class="mono bad">92.6%</td><td>Baseline</td></tr>
           <tr><td>Whisper large-v3 + 8-epoch LoRA</td><td>FLEURS Yorùbá test (817 clips)</td><td class="mono warn">61.4%</td><td>Rejected (missed gate)</td></tr>
           <tr><td><strong>omniASR_LLM_1B (Apache 2.0)</strong></td><td>FLEURS Yorùbá test (817 clips)</td><td class="mono good">32.0%</td><td><strong>Selected to ship</strong></td></tr>
-          <tr><td>omniASR_LLM_1B</td><td>20-speaker community holdout</td><td class="mono good">27.7%</td><td>Unseen-speaker check</td></tr>
+          <tr><td>omniASR_LLM_1B</td><td>20-speaker community set (60 clips)</td><td class="mono good">31.5%</td><td>Community check (a 6-clip, 2-speaker unseen holdout scored 27.7%)</td></tr>
           <tr><td>omniASR_LLM_1B</td><td>Women's voices subset</td><td class="mono good">32.8%</td><td>Gender-bias audit</td></tr>
         </tbody>
       </table>
@@ -108,8 +108,8 @@
     <p>
       While auditing FLEURS Yorùbá validation and test splits, I discovered that <strong>both splits are 100% male</strong>.
       Reporting only FLEURS WER would hide whether the model collapsed on women's voices. I assembled a 20-speaker
-      community evaluation set and measured subgroup performance directly: <strong>27.7% WER</strong> on unseen
-      holdout speakers and <strong>32.8% WER</strong> on women's voices — confirming the gains generalize beyond
+      community evaluation set and measured subgroup performance directly: <strong>31.5% WER</strong> across all 20 speakers
+      (27.7% on a small 6-clip unseen holdout) and <strong>32.8% WER</strong> on women's voices — confirming the gains generalize beyond
       the public benchmark.
     </p>
 
