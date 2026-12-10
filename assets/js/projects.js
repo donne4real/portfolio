@@ -258,6 +258,7 @@ const PROJECTS = [
     kind: "Consolidated quant finance & AI platform",
     status: "live",
     featured: true,
+    preview: "assets/previews/marketsage.webp",
     descTech: "Consolidated 11 legacy finance tools into one modular Python/Streamlit platform: 45 scoring models across stocks, ETFs, mutual funds & 100-baggers, multi-source API fallback with 24h SQLite cache, SEC EDGAR 10-K/10-Q parsing, DCF/DRIP, VaR/CVaR risk analytics, multi-LLM synthesis (with offline quant fallback) and 33 pytest tests.",
     descPlain: "One unified investing workbench replacing 11 older prototypes. Combines 45 scoring models, interactive technical charts, valuation calculators, portfolio risk stress tests, SEC filings and AI research briefs — backed by 33 automated tests.",
     architecture: {
@@ -284,6 +285,7 @@ const PROJECTS = [
     kind: "US equities catalyst scanner, trading cockpit & walk-forward backtester",
     status: "live",
     featured: true,
+    preview: "assets/previews/catalyst-radar.webp",
     descTech: "Event-first US equities catalyst scanner covering all ~6,000+ listed US stocks via an SEC EDGAR EFTS firehose (8-K/Exhibit 99.1 earnings press releases, Form 4 open-market insider buys with issuer-CIK guard, Schedule 13D activists, S-3/424B5/424B3/S-1 dilution alerts), GlobeNewswire & FDA primary wires, S&P 100 core + S&P 400 MidCap news, and a custom personal watchlist. Applies deterministic upstream pre-LLM noise triage before Gemini + Qwen 2.5 7B (HF ZeroGPU ablation) extraction behind two guards, enforces a small-cap/biotech liquidity floor ($3 / $2M avg dollar vol / $150M cap) and hard offering veto, joins OHLCV structure and ATR-relative live pre-market/after-hours gap guards, runs Stage-2 Gemini Deep Catalyst Briefs (Grade A/B/C) on shortlisted setups, and renders Plain-English Buy/Wait/Avoid verdicts inside a browser-private Personal Trading Cockpit (localStorage Position Sizer, My Holdings Risk Alerts, Cap-Tier/Signal filters, Sector Concentration Warnings, and ntfy/Discord/Telegram push alerts). Simulated Paper-Trade Ledger tracks 76 trades (56 closed, +57.3 bps avg net excess vs SPY, segmented by cap tier & signal source); 22-year held-out backtest publishes both the 1-day null (+6.0 bps, p = 0.214) and 5-day SYS-SELECTIVE GBDT abstention result (+30.0 bps net of 10 bps slippage, block-permutation p = 0.031). 349 pytest tests including synthetic power checks.",
     descPlain: "Every trading morning it scans the entire US stock market — official SEC filings, insider buys, activist stakes, share-dilution alerts, press-release wires, and S&P 100/400 news — strips out clickbait and recaps, checks each stock's price trend, liquidity, and live pre-market move, and gives every card a plain-English Buy, Wait, or Stay Away verdict with a private browser-only position sizer and holdings risk alerts. It also tracks its own calls in a simulated paper-trade ledger and tests itself over seven held-out years against five simpler strategies — publishing both the one-day null and the modest five-day selective edge transparently.",
     architecture: {
