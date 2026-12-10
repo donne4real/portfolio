@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Designing Offline-First AI &amp; Apps for Low-Bandwidth Realities — Leye Ajibola</title>
-<meta name="description" content="Architectural patterns across 19-language offline Bible bundles, 12,675 CI-gated exam questions, browser-side ASR, and WhatsApp/USSD clinical triage.">
+<meta name="description" content="Architectural patterns across 19-language offline Bible bundles, 14,475 CI-gated exam questions, browser-side ASR, and deterministic LLM guardrails.">
 <link rel="canonical" href="https://leyeajibola.com/notes/offline-first-africa">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Designing Offline-First AI &amp; Apps for Low-Bandwidth Realities">
@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261207a">
-<link rel="stylesheet" href="../assets/css/notes.css?v=20261207a">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261209c">
+<link rel="stylesheet" href="../assets/css/notes.css?v=20261209c">
 </head>
 <body>
 <header class="site-header">
@@ -63,7 +63,7 @@
     <h2>Why "always online" fails real users</h2>
     <p>
       A student preparing for WAEC on a budget Android phone, a churchgoer switching between Yorùbá and English
-      scripture with spotty signal, or a clinician triaging patients over USSD cannot rely on round-tripping
+      scripture with spotty signal, or an analyst working on a locked-down PC cannot rely on round-tripping
       every tap to a distant cloud server. Designing for constrained networks forces cleaner systems everywhere.
     </p>
 
@@ -72,7 +72,7 @@
       <li><strong>Bundle static data + make cloud sync optional (<a href="https://bible.leyesapps.com" target="_blank" rel="noopener">Bible in African Languages</a>):</strong> 19 of 22 translations ship as static JSON with an LRU chapter cache so reading, search, highlights and reading plans work instantaneously with zero signal. Cross-device Cloudflare D1 sync is opt-in and debounced — and the Android app collects zero tracking data.</li>
       <li><strong>Move data generation &amp; validation to CI (<a href="https://donne4real.github.io/exam-prep-ng/" target="_blank" rel="noopener">Exam Prep NG</a> &amp; <a href="https://certs.leyesapps.com" target="_blank" rel="noopener">Cert Mastery</a>):</strong> Instead of calling an LLM at runtime for quiz questions, Python pipelines generate and validate <strong>14,475 questions</strong> at build time behind a CI test gate, then ship them as lightweight Workbox PWAs. Zero runtime token cost; zero hallucinated answers reaching students.</li>
       <li><strong>Keep sensitive inputs on-device (<a href="https://sermons.leyesapps.com" target="_blank" rel="noopener">Sermon Listener</a> &amp; DataInsight):</strong> Sermon Listener runs Web Speech API transcription locally in the browser so raw audio never touches a server; DataInsight runs local LLMs directly on the user's machine so confidential spreadsheets never leave the laptop.</li>
-      <li><strong>Use deterministic safety gates where LLMs don't belong (TeleTriage):</strong> For WhatsApp and Africa's Talking USSD symptom triage, emergency red-flag rules are hard-coded deterministically into Red/Yellow/Green priority routing before reaching the FastAPI clinician dashboard — predictable, auditable, and resilient on 2G connections.</li>
+      <li><strong>Use deterministic safety gates where LLMs don't belong (<a href="https://radar.leyesapps.com" target="_blank" rel="noopener">Catalyst Radar</a>):</strong> For financial news extraction, deterministic ticker-whitelist, verbatim-quote, and offering-dilution rules run before any setup reaches the Morning Action Board — predictable, auditable, and zero extra model calls.</li>
     </ul>
 
     <div class="note-callout">

@@ -5,7 +5,7 @@
      - Technical (default, optimized for AI/ML hiring managers)
      - Plain English (accessible non-technical descriptions)
 
-   VERIFIED 7 Dec 2026 against live Cloudflare, Streamlit, App Store & Play apps.
+   VERIFIED 9 Dec 2026 against live Cloudflare, Streamlit, App Store & Play apps.
    ============================================================ */
 
 const CATEGORIES = [
@@ -14,8 +14,7 @@ const CATEGORIES = [
   { id: "faith",        label: "African Languages & Faith" },
   { id: "finance",      label: "Finance & Markets" },
   { id: "learning",     label: "Education & Media" },
-  { id: "productivity", label: "Productivity & Tools" },
-  { id: "health",       label: "Healthcare" }
+  { id: "productivity", label: "Productivity & Tools" }
 ];
 
 const FLAGSHIP = {
@@ -183,22 +182,6 @@ const PROJECTS = [
     links: [
       { label: "Repository", href: "https://github.com/donne4real/datainsight" }
     ]
-  },
-  {
-    id: "databricks-workshops",
-    category: "ai",
-    title: "Databricks Agentic & GenAI Labs",
-    kind: "RAG, Mosaic AI & MLflow evaluation",
-    status: "built",
-    statusLabel: "4 workshops",
-    descTech: "Four reproducible Databricks notebooks covering RAG with Agent Bricks, Mosaic AI Agent Framework orchestration, quantitative GenAI evaluation harnesses, and MLflow production monitoring.",
-    descPlain: "Four hands-on workspaces covering how to build, test and monitor AI agents end to end — written so an engineer can follow them step by step and leave with a working system.",
-    tags: ["Databricks", "Mosaic AI", "RAG", "MLflow", "Evaluation"],
-    metrics: [
-      ["Lab modules", "4 end-to-end"],
-      ["Lifecycle", "Build, evaluate, monitor"]
-    ],
-    links: []
   },
 
   /* ---------- AFRICAN LANGUAGES & FAITH ---------- */
@@ -490,22 +473,6 @@ const PROJECTS = [
       { label: "Live", href: "https://nia.leyesapps.com", external: true }
     ]
   },
-  {
-    id: "nigeria-documentary",
-    category: "learning",
-    title: "Nigeria: Giant of Africa",
-    kind: "Code-driven documentary pipeline",
-    status: "built",
-    statusLabel: "Video pipeline",
-    descTech: "Declarative Python + MoviePy + Pillow video assembler turning a 2,100-word timed script and 66-shot JSON storyboard into a 15-minute narrated documentary with Ken Burns motion, lower-thirds and crossfades.",
-    descPlain: "An automated video pipeline that builds a full 15-minute narrated history documentary straight from a script and 66-shot storyboard — no manual video editing required.",
-    tags: ["Python", "MoviePy", "Pillow", "Automation"],
-    metrics: [
-      ["Runtime", "15 minutes"],
-      ["Storyboard", "66 shots · 2,100 words"]
-    ],
-    links: []
-  },
 
   /* ---------- PRODUCTIVITY & TOOLS ---------- */
   {
@@ -537,42 +504,6 @@ const PROJECTS = [
     ]
   },
   {
-    id: "daily-plan",
-    category: "productivity",
-    title: "Daily Plan Cockpit",
-    kind: "Schema-validated static task cockpit",
-    status: "live",
-    descTech: "Zero-framework Today & Week execution cockpit driven by a single JSON data file, guarded by a Node build-time schema validator in GitHub Actions and deployed to Cloudflare Pages with localStorage persistence.",
-    descPlain: "A clean daily and weekly cockpit for deadlines, standing routines and priorities — driven by one file with checkmarks saved locally on your device.",
-    tags: ["JavaScript", "JSON Schema", "GitHub Actions", "Cloudflare Pages"],
-    metrics: [
-      ["Validation", "CI JSON schema gate"],
-      ["Persistence", "On-device localStorage"]
-    ],
-    links: [
-      { label: "Live", href: "https://plan.leyesapps.com", external: true },
-      { label: "Repository", href: "https://github.com/donne4real/daily-plan" }
-    ]
-  },
-  {
-    id: "custody-calendar",
-    category: "productivity",
-    title: "Custody Calendar",
-    kind: "Deterministic schedule engine + Zero Trust",
-    status: "private",
-    statusLabel: "Live · Access-gated",
-    descTech: "Vite + Vanilla JS deterministic co-parenting calendar (2024–2030) encoding weekday, alternating Saturday, birthday and holiday split rules with local override persistence, protected via Cloudflare Access One-time PIN.",
-    descPlain: "Calculates a multi-year co-parenting schedule across 2024–2030 with custom holiday, birthday and override rules — kept private behind email One-time PIN login.",
-    tags: ["JavaScript", "Vite", "Cloudflare Pages", "Cloudflare Access"],
-    metrics: [
-      ["Schedule span", "2024–2030"],
-      ["Access control", "Cloudflare Zero Trust OTP"]
-    ],
-    links: [
-      { label: "Live (Access)", href: "https://calendar.leyesapps.com", external: true }
-    ]
-  },
-  {
     id: "junk-sweep",
     category: "productivity",
     title: "Junk Sweep",
@@ -585,25 +516,6 @@ const PROJECTS = [
     metrics: [
       ["Accounts managed", "6 mailboxes"],
       ["Safety", "Recoverable folders only"]
-    ],
-    links: []
-  },
-
-  /* ---------- HEALTHCARE ---------- */
-  {
-    id: "teletriage",
-    category: "health",
-    title: "TeleTriage",
-    kind: "Low-bandwidth clinical triage (WhatsApp & USSD)",
-    status: "built",
-    statusLabel: "Social impact",
-    descTech: "FastAPI + SQLite telemedicine triage backend accepting symptoms via WhatsApp Cloud API and Africa's Talking USSD, applying deterministic emergency red-flag rules (Red/Yellow/Green) and routing cases to a live clinician web dashboard.",
-    descPlain: "A low-bandwidth clinical triage assistant built for WhatsApp and basic USSD mobile menus — flagging emergency symptoms deterministically and routing cases to a live clinician dashboard.",
-    tags: ["Python", "FastAPI", "SQLite", "WhatsApp API", "USSD"],
-    metrics: [
-      ["Channels", "WhatsApp & USSD"],
-      ["Safety logic", "Deterministic red-flag rules"],
-      ["Clinician view", "Live /clinic dashboard"]
     ],
     links: []
   }
@@ -683,12 +595,6 @@ const DEMOS = [
     state: "up"
   },
   {
-    name: "Daily Plan Cockpit",
-    url: "https://plan.leyesapps.com",
-    desc: "Schema-validated daily & weekly execution cockpit with on-device persistence.",
-    state: "up"
-  },
-  {
     name: "Nia The Investigator",
     url: "https://nia.leyesapps.com",
     desc: "Interactive kids' detective site with solved case files, tools and quiz.",
@@ -705,21 +611,15 @@ const DEMOS = [
     url: "https://ngx.leyesapps.com",
     desc: "~146 Nigerian Exchange stocks updated daily via GitHub Actions. Private — behind Cloudflare Access.",
     state: "private"
-  },
-  {
-    name: "Custody Calendar",
-    url: "https://calendar.leyesapps.com",
-    desc: "2024–2030 co-parenting schedule calculator with holiday/birthday splits. Private — behind Cloudflare Access OTP.",
-    state: "private"
   }
 ];
 
 /* ---------- HEADLINE STATS (all verified) ---------- */
 const STATS = [
   { value: "−60.6 pts", label: "Yorùbá WER reduction",        note: "32.0% omniASR vs 92.6% Whisper v3 baseline" },
-  { value: "16",        label: "Live web & mobile apps",      note: "14 public (Web, iOS, Play) + 2 Zero Trust" },
+  { value: "14",        label: "Live web & mobile apps",      note: "13 public (Web, iOS, Play) + 1 Zero Trust" },
   { value: "14,475",    label: "CI-gated exam questions",     note: "1,800 pro certs + 12,675 WAEC/NECO/JAMB" },
-  { value: "24",        label: "Active shipped systems",      note: "Plus 11 legacy finance tools consolidated into 1" }
+  { value: "19",        label: "Active shipped systems",      note: "Plus 11 legacy finance tools consolidated into 1" }
 ];
 
 /* ---------- WRITING & CASE STUDIES (hosted on leyeajibola.com) ---------- */
@@ -745,7 +645,7 @@ const WRITING = [
   {
     title: "Designing Offline-First AI & Apps for Low-Bandwidth Realities",
     kind: "Systems note · 3 min read",
-    desc: "Architectural patterns across 19-language offline Bible JSON bundles, 14,475 CI-validated exam questions, on-device ASR, and USSD clinical triage.",
+    desc: "Architectural patterns across 19-language offline Bible JSON bundles, 14,475 CI-validated exam questions, on-device ASR, and deterministic LLM guardrails.",
     links: [
       { label: "Read case study", href: "notes/offline-first-africa.html" },
       { label: "Live apps", href: "#demos" }
@@ -778,7 +678,7 @@ const GLOSSARY = [
 
 /* ---------- TOOLKIT (clicking filters projects) ---------- */
 const TOOLKIT = [
-  { group: "AI / ML", items: ["Python", "PyTorch", "LoRA / PEFT", "Hugging Face", "Claude API", "Gemini", "Local LLM", "RAG", "Databricks", "W&B"] },
+  { group: "AI / ML", items: ["Python", "PyTorch", "LoRA / PEFT", "Hugging Face", "Claude API", "Gemini", "Local LLM", "RAG", "W&B"] },
   { group: "Web & Edge", items: ["React", "TypeScript", "JavaScript", "Tailwind", "Vite", "Cloudflare Workers", "Cloudflare Pages", "Cloudflare D1", "Cloudflare Access", "PWA", "Capacitor"] },
   { group: "Data & Backend", items: ["FastAPI", "Flask", "Streamlit", "SQLite", "Plotly", "Pandas", "SEC EDGAR", "GitHub Actions", "pytest", "Playwright"] }
 ];
