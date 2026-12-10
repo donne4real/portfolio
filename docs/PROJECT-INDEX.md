@@ -28,7 +28,7 @@
 
 Static HTML/CSS/JS, no build step, no framework. Content lives in one file (`assets/js/projects.js`); edit it, push, live in ~45s via GitHub Actions → Netlify.
 
-**Live demos featured (13 public + 2 private):** MarketSage Unified · Bible in African Languages (Workers web app · Google Play listing · Cloudflare Pages store landing page) · Sermon Listener · Naija News Digest · Bible Verse Detector · Cert Mastery · Exam Prep NG · PocketOffice · Powerball Predictor · Vocabulary App · **Daily Plan Cockpit** · Nia The Investigator · **Catalyst Radar** (news & SEC filings event system, with the measured result published) — plus 2 private apps behind Cloudflare Access (NGX Tracker, Custody Calendar).
+**Live demos featured (14 public + 2 private):** MarketSage Unified · Bible in African Languages (Workers web app · Google Play listing · Cloudflare Pages store landing page) · Sermon Listener · Naija News Digest · Bible Verse Detector · Cert Mastery · Exam Prep NG · PocketOffice · Powerball Predictor · Vocabulary App · **Daily Plan Cockpit** · Nia The Investigator · **Catalyst Radar** (US market-wide catalyst scanner, Personal Trading Cockpit, Stage-2 Deep Briefs, paper-trade ledger & 22-year walk-forward backtest) — plus 2 private apps behind Cloudflare Access (NGX Tracker, Custody Calendar).
 
 **Deliberately excluded:** Palmwine Tappers, **DocSummarization** (dropped by request 9 Nov 2026 — repo stays public, just not featured), custody schedule, household budget, religious/personal material.
 
@@ -698,7 +698,7 @@ cert-mastery                 certs.leyesapps.com
 - Pages `ngx-tracker` → https://ngx.leyesapps.com
 - Pages `naija-news` → https://news.leyesapps.com
 - Pages `custody-calendar` → https://calendar.leyesapps.com — private, not featured
-- Pages `catalyst-radar` → https://radar.leyesapps.com — the dashboard; deployed by `.github/workflows/deploy.yml` in the `catalyst-radar` repo, on the custom domain (CNAME `radar` → `catalyst-radar-4g3.pages.dev`, DNS-only so Pages can validate it)
+- Pages `catalyst-radar` → https://radar.leyesapps.com — the dashboard; deployed directly by `.github/workflows/daily-collect.yml` and `eval.yml` (plus manual `deploy.yml`) in the `catalyst-radar` repo, on the custom domain (CNAME `radar` → `catalyst-radar-4g3.pages.dev`, DNS-only so Pages can validate it)
 
 ---
 
