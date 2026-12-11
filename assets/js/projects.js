@@ -5,7 +5,7 @@
      - Technical (default, optimized for AI/ML hiring managers)
      - Plain English (accessible non-technical descriptions)
 
-   VERIFIED 9 Dec 2026 against live Cloudflare, Streamlit, App Store & Play apps.
+   VERIFIED 10 Dec 2026 against live Cloudflare, Hugging Face, Streamlit, App Store & Play apps.
    ============================================================ */
 
 const CATEGORIES = [
@@ -19,18 +19,18 @@ const CATEGORIES = [
 
 const FLAGSHIP = {
   title: "Aso Oke",
-  status: "Ships 13 Dec 2026",
-  subtitleTech: "Yorùbá ASR & NMT · Solo, built in public on a $400 budget",
-  subtitlePlain: "Yorùbá speech-to-text & translation · Solo, built in public on a $400 budget",
+  status: "Live preview · Launches 13 Dec 2026",
+  subtitleTech: "Yorùbá ASR & NMT · Two-Space HF architecture (ZeroGPU + T4) · 46 tests · $400 budget",
+  subtitlePlain: "Yorùbá speech-to-text & translation · Live on Hugging Face · Built solo on a $400 budget",
   summaryTech: [
     "Built end-to-end against pre-registered evaluation gates: a Unicode NFD diacritic normalizer (preserving tonal orthography like <code>ẹ</code> vs <code>e</code>, validated on 200 sentences), a licence-audited dataset pipeline, and documented kill criteria written <em>before</em> training began.",
     "The decisive engineering result was a disciplined reversal. An 8-epoch LoRA fine-tune of Whisper large-v3 reached <strong>61.4% WER</strong> — improving over Whisper's <strong>92.6%</strong> zero-shot baseline, yet still missing the pre-registered pass gate. Meta's Apache-2.0 <code>omniASR_LLM_1B</code> hit <strong>32.0% WER</strong> zero-shot on FLEURS test (817 clips) and <strong>31.5% WER</strong> across a 20-speaker community set (60 clips; 27.7% on a 6-clip, 2-speaker unseen holdout), so I shipped it over my own fine-tune and logged the full tradeoff.",
-    "For translation, I trained my own MAFAND LoRA adapter, then measured it against two off-the-shelf models and <strong>retired it</strong> — it added almost nothing measurable. The translator became Meta's NLLB-200 3.3B, used as released: <strong>41.6 mean chrF</strong> (tone marks ignored) on the project's own 100 sentences, <strong>0.84s / 1.35s p95</strong> on Hugging Face ZeroGPU (inside the 3-second gate), with a 52-entry proper-noun glossary. Google Translate is still stronger on the same sentences, so the app says so on its face rather than hiding the gap."
+    "For translation, I trained my own MAFAND LoRA adapter, then measured it against two off-the-shelf models and <strong>retired it</strong> — it added almost nothing measurable. The translator became Meta's NLLB-200 3.3B, used as released: <strong>41.6 mean chrF</strong> (tone marks ignored) on the project's own 100 sentences, <strong>0.84s / 1.35s p95</strong> on Hugging Face ZeroGPU (inside the 3-second gate), with a 52-entry proper-noun glossary. Deployed across two Hugging Face Spaces (ZeroGPU main bilingual Gradio app with tone-mark keys + idle-sleeping T4 Docker speech Space) with <strong>46 mocked tests</strong> and full public field reports; Google Translate is still stronger on the same sentences, so the app says so on its face."
   ],
   summaryPlain: [
     "I measured the starting point first, then built against it: a text-cleaning tool that keeps Yorùbá tone marks intact (where <code>ẹ</code> and <code>e</code> are different letters, checked on 200 real sentences), a data pipeline where every source was checked for commercial licence rights before use, and a pass mark written down <em>before</em> any result existed.",
     "The most important outcome is the one that didn't go to plan. I trained the industry-standard speech model myself across eight rounds, and it still got <strong>61.4% of words wrong</strong> — missing the pass mark I'd set. A different open-licence model, used out of the box, reached <strong>32.0%</strong> (and <strong>31.5%</strong> across 20 community speakers; 27.7% on a tiny 6-clip holdout). I shipped it instead of my own fine-tuned model and documented why.",
-    "For translation, I trained my own adapter, measured it against the off-the-shelf models, and threw it away because it barely improved on them. The model that ships answers 95% of requests in <strong>0.84–1.35 seconds</strong> — inside the bar I set — and a blind reader judged <strong>68 of 100 sentences</strong> fine, against Google's 89 on the same sentences. So the translator launches with an honest, visible disclaimer instead of pretending to be finished."
+    "For translation, I trained my own adapter, measured it against the off-the-shelf models, and threw it away because it barely improved on them. The live bilingual app answers 95% of translation requests in <strong>0.84–1.35 seconds</strong> — inside the bar I set — includes on-screen Yorùbá tone-mark buttons and <strong>46 automated tests</strong>, and runs speech on a dedicated GPU Space that sleeps when idle to stay under budget. A blind reader judged <strong>68 of 100 sentences</strong> fine, against Google's 89 on the same sentences, so the translator launches with an honest, visible disclaimer instead of pretending to be finished."
   ],
   factsTech: [
     ["32.0% WER", "FLEURS Yorùbá test (817 clips) vs 92.6% Whisper large-v3 baseline (−60.6 pts)"],
@@ -101,9 +101,10 @@ const FLAGSHIP = {
     }
   ],
   links: [
-    { label: "View repository", href: "https://github.com/donne4real/aso-oke", primary: true },
+    { label: "Try live Space", href: "https://huggingface.co/spaces/donne4real/aso-oke", primary: true, external: true },
+    { label: "View repository", href: "https://github.com/donne4real/aso-oke" },
     { label: "Read decision log", href: "notes/aso-oke-decision-log.html" },
-    { label: "Project documents", href: "https://github.com/donne4real/aso-oke/blob/main/docs/README.md", external: true },
+    { label: "Evaluation & field reports", href: "https://github.com/donne4real/aso-oke/blob/main/EVALUATION.md", external: true },
     { label: "Retired LoRA adapter", href: "https://huggingface.co/donne4real/aso-oke-madlad-lora", external: true }
   ]
 };
@@ -118,19 +119,19 @@ const PROJECTS = [
     status: "live",
     featured: true,
     preview: "assets/previews/naija-news.webp",
-    descTech: "Daily automated Nigerian news aggregator: ingests multi-outlet RSS feeds, deduplicates and ranks stories, summarizes via Claude Haiku with Gemini + 8-provider fallback, and deploys static HTML, JSON, search index, archive and RSS via GitHub Actions to Cloudflare Pages.",
-    descPlain: "An automated daily Nigerian news briefing. It gathers stories from major outlets, removes duplicates, writes concise AI summaries with automatic backup models, and publishes a fast searchable archive every morning.",
+    descTech: "Daily automated Nigerian news aggregator: ingests multi-outlet RSS feeds, performs two-stage deduplication (word-overlap + semantic duplicate detection via Gemini embeddings at cosine threshold 0.83 with automatic fallback), scores relevance, summarizes via Claude Haiku with Gemini + 8-provider fallback, includes a live FX ticker & Nigerian fuel-price strip plus Resend email subscribe, and deploys static HTML, JSON, search index, archive and RSS via GitHub Actions to Cloudflare Pages.",
+    descPlain: "An automated daily Nigerian news briefing. It gathers stories from major outlets, merges near-identical stories by meaning using AI embeddings, writes concise summaries with automatic backup models, tracks live FX and fuel prices, and publishes a fast searchable archive + email digest every morning.",
     architecture: {
-      problem: "Manual news scanning across fragmented Nigerian outlets produces noisy duplicates and inconsistent coverage.",
-      constraints: "Zero always-on server budget; must survive individual LLM provider outages or rate limits.",
-      tradeoff: "Pre-generates static HTML/JSON/RSS daily in GitHub Actions with an 8-provider LLM fallback chain + RSS-snippet degradation instead of running a live backend.",
-      outcome: "Sub-100ms global Cloudflare Pages loads, live FX ticker, searchable archive and automated pytest CI."
+      problem: "Manual news scanning across fragmented Nigerian outlets produces noisy duplicates (often worded differently across papers) and inconsistent coverage.",
+      constraints: "Zero always-on server budget; must survive individual LLM or embedding provider outages or rate limits.",
+      tradeoff: "Pre-generates static HTML/JSON/RSS daily in GitHub Actions with Gemini semantic-embedding dedup (silent word-overlap fallback) and an 8-provider LLM fallback chain instead of running a live backend.",
+      outcome: "Sub-100ms global Cloudflare Pages loads, semantic cross-outlet dedup, live FX & fuel-price strips, email subscribe, searchable archive and automated pytest CI."
     },
-    tags: ["Python", "Claude API", "Gemini", "GitHub Actions", "Cloudflare Pages", "pytest"],
+    tags: ["Python", "Claude API", "Gemini", "Embeddings", "GitHub Actions", "Cloudflare Pages", "pytest"],
     metrics: [
-      ["LLM pipeline", "Claude + Gemini fallback"],
-      ["Outputs", "HTML, JSON, search & RSS"],
-      ["Publishing", "Automated daily CI"]
+      ["Dedup", "Gemini semantic embeddings (0.83)"],
+      ["LLM pipeline", "Claude + Gemini + 8-provider fallback"],
+      ["Outputs", "HTML, JSON, email, search & RSS"]
     ],
     links: [
       { label: "Live", href: "https://news.leyesapps.com", external: true },
@@ -286,24 +287,25 @@ const PROJECTS = [
     status: "live",
     featured: true,
     preview: "assets/previews/catalyst-radar.webp",
-    descTech: "Event-first US equities catalyst scanner covering all ~6,000+ listed US stocks via an SEC EDGAR EFTS firehose (8-K/Exhibit 99.1 earnings press releases, Form 4 open-market insider buys with issuer-CIK guard, Schedule 13D activists, S-3/424B5/424B3/S-1 dilution alerts), GlobeNewswire & FDA primary wires, S&P 100 core + S&P 400 MidCap news, and a custom personal watchlist. Applies deterministic upstream pre-LLM noise triage before Gemini + Qwen 2.5 7B (HF ZeroGPU ablation) extraction behind two guards, enforces a small-cap/biotech liquidity floor ($3 / $2M avg dollar vol / $150M cap) and hard offering veto, joins OHLCV structure and ATR-relative live pre-market/after-hours gap guards, runs Stage-2 Gemini Deep Catalyst Briefs (Grade A/B/C) on shortlisted setups, and renders Plain-English Buy/Wait/Avoid verdicts inside a browser-private Personal Trading Cockpit (localStorage Position Sizer, My Holdings Risk Alerts, Cap-Tier/Signal filters, Sector Concentration Warnings, and ntfy/Discord/Telegram push alerts). Simulated Paper-Trade Ledger tracks 76 trades (56 closed, +57.3 bps avg net excess vs SPY, segmented by cap tier & signal source); 22-year held-out backtest publishes both the 1-day null (+6.0 bps, p = 0.214) and 5-day SYS-SELECTIVE GBDT abstention result (+30.0 bps net of 10 bps slippage, block-permutation p = 0.031). 349 pytest tests including synthetic power checks.",
-    descPlain: "Every trading morning it scans the entire US stock market — official SEC filings, insider buys, activist stakes, share-dilution alerts, press-release wires, and S&P 100/400 news — strips out clickbait and recaps, checks each stock's price trend, liquidity, and live pre-market move, and gives every card a plain-English Buy, Wait, or Stay Away verdict with a private browser-only position sizer and holdings risk alerts. It also tracks its own calls in a simulated paper-trade ledger and tests itself over seven held-out years against five simpler strategies — publishing both the one-day null and the modest five-day selective edge transparently.",
+    descTech: "Event-first US equities catalyst scanner covering all ~6,000+ listed US stocks via an SEC EDGAR EFTS firehose (8-K/Exhibit 99.1, Form 4 open-market insider buys with issuer-CIK guard, Schedule 13D activists, S-3/424B5/424B3/S-1 dilution alerts), GlobeNewswire & FDA wires, S&P 100/400 news, and a personal watchlist. Dispatched at exact 08:30, 09:10 & 16:20 ET Mon–Fri by a DST-aware Cloudflare Worker Cron Trigger (bypassing GitHub cron lag) with CI failure push alerts, stale-feed warning banner, static prerendered HTML metrics, Stage-2 Gemini Deep Briefs, pre-registered TRADING-RULES.md kill rule & exposure caps, browser-private Position Sizer + My Actual Trades & Override Journal, and Paper-Trade Ledger (77 trades: 56 closed, +57.3 bps avg net excess vs SPY). 22-year held-out backtest & Signal-Integrity Audit publish the 1-day null (+6.0 bps, p = 0.214) alongside 5-day SYS-SELECTIVE: +30.0 bps net vs SPY (block p = 0.031), +22.5 bps beta-adjusted (mean beta 0.83), +15.5 bps vs same-date GICS sector peers, +4.0 bps strict prior-bar (proving Day-1 reaction confirmation matters), while -20d date-shift (−7.1 bps) and ticker-shuffle (−6.7 bps, p = 0.025) placebos collapse negative. 355 pytest + 6 Node tests.",
+    descPlain: "Every trading morning at exact 8:30 AM and 9:10 AM ET (driven by a Cloudflare Cron Worker), it scans the entire US stock market — official SEC filings, insider buys, activist stakes, share-dilution alerts, press-release wires, and S&P 100/400 news — filters out clickbait, checks price trend, liquidity, and live pre-market moves, and renders plain-English verdicts with a stale-feed safety banner, a private position sizer, and a private actual-trades & override journal enforcing pre-registered risk caps. Its 22-year out-of-sample audit publishes both what holds up against beta/sector peers and placebos and where the edge disappears (1-day null and blind pre-confirmation buys).",
     architecture: {
-      problem: "News dumps flood traders with mega-cap recaps and small-cap dilution traps without price structure, liquidity checks, clear Buy/Wait/Avoid verdicts, or honest measurement against baselines and trading costs.",
-      constraints: "Zero server budget and free-only keyless sources (SEC EFTS firehose, GlobeNewswire/FDA RSS, Google News RSS, Yahoo chart/live quotes); upstream pre-LLM triage + on-demand OHLCV fetches keep full US market coverage under 12 minutes in CI on free-tier Gemini; private position sizing & holdings stay 100% in browser localStorage.",
-      tradeoff: "Strict zero-lookahead separation: the 22-year backtest fits and tunes abstention thresholds on 2004–2019 (chronological 75/25 inner split) and reports on 2020–2026 net of 10 bps slippage; live setups enforce a $3/$2M/$150M floor, auto-halve sizing (0.5×) in Defensive SPY regimes or >10% ATR biotechs, and log every fill in a committed Paper-Trade Ledger segmented by cap tier and signal source.",
-      outcome: "169+ active tickers across Mega/Mid/Small-Cap Discovery, 35,982+ 8-K filings, live Form 4 insider buys & 184+ dilution alerts, 8/8 Stage-2 Deep Catalyst Briefs, 56 closed paper trades (+57.3 bps avg net excess vs SPY), and a 5-day selective backtest edge (+30.0 bps net, block p = 0.031) beside the 1-day null (+6.0 bps, p = 0.214). Mon–Fri CI deploys 7 JSON feeds + on-site user guide to radar.leyesapps.com."
+      problem: "News dumps flood traders with mega-cap recaps and small-cap dilution traps without price structure, liquidity checks, freshness guards, or honest measurement against sector/beta benchmarks, placebos, and trading costs.",
+      constraints: "Zero server budget and free-only keyless sources; GitHub Actions crons suffered 12–15h lag; full US market coverage must stay under 12 minutes in CI on free-tier Gemini while keeping personal sizing & trade journals 100% browser-private.",
+      tradeoff: "A DST-aware Cloudflare Worker dispatches GitHub Actions on the exact ET minute; upstream pre-LLM triage + on-demand OHLCV fetches keep runs fast; strict zero-lookahead separation (2004–2019 fit, 2020–2026 held-out) is stress-tested with causal 60d beta, GICS sector peers, strict prior-bar timing, and -20d / ticker-shuffle placebos.",
+      outcome: "254+ active tickers across Mega/Mid/Discovery, 35,982+ 8-K filings, live Form 4 insider buys & 200+ dilution alerts, 56 closed paper trades (+57.3 bps avg vs SPY), and full Signal-Integrity Audit (+30.0 bps vs SPY / +22.5 beta-adj / +15.5 sector peers vs −7.1 bps date-shift placebo). 355 pytest + 6 Node tests."
     },
-    tags: ["Python", "LLM Extraction", "SEC EDGAR", "GBDT / NumPy", "Backtesting", "Cloudflare Pages", "GitHub Actions", "pytest"],
+    tags: ["Python", "LLM Extraction", "SEC EDGAR", "GBDT / NumPy", "Backtesting", "Cloudflare Workers", "Cloudflare Pages", "GitHub Actions", "pytest"],
     metrics: [
-      ["Market coverage", "US-wide SEC firehose + S&P 100/400 + wires"],
-      ["5-day selective test", "+30.0 bps net (block p = 0.031, 27% days)"],
-      ["1-day test", "+6.0 bps (p = 0.214 — still a null)"],
+      ["5d selective / sector", "+30.0 bps SPY · +15.5 bps peers"],
+      ["Placebo controls", "−7.1 bps shift · −6.7 bps shuffle (p=0.025)"],
+      ["Scheduler", "CF Worker exact 08:30/09:10/16:20 ET"],
       ["Paper-trade ledger", "56 closed · +57.3 bps avg vs SPY"],
-      ["Automated tests", "349 pytest tests (incl. power checks)"]
+      ["Automated tests", "355 pytest + 6 Node tests"]
     ],
     links: [
       { label: "Live", href: "https://radar.leyesapps.com", external: true },
+      { label: "Kill Rule & Caps", href: "https://github.com/donne4real/catalyst-radar/blob/main/TRADING-RULES.md" },
       { label: "User Guide", href: "https://github.com/donne4real/catalyst-radar/blob/main/USER-GUIDE.md" },
       { label: "Repository", href: "https://github.com/donne4real/catalyst-radar" }
     ]
@@ -526,6 +528,12 @@ const PROJECTS = [
 /* ---------- LIVE APPS LAUNCHPAD ---------- */
 const DEMOS = [
   {
+    name: "Aso Oke (Yorùbá ASR & Translation)",
+    url: "https://huggingface.co/spaces/donne4real/aso-oke",
+    desc: "Free Yorùbá speech-to-text (omniASR 32.0% WER) and Yorùbá↔English translation (NLLB-200 3.3B + 52-name glossary) on Hugging Face ZeroGPU + T4.",
+    state: "up"
+  },
+  {
     name: "MarketSage Unified",
     url: "https://marketsage.leyesapps.com",
     desc: "45 investing models across stocks, ETFs, mutual funds & 100-baggers, DCF/DRIP valuation, VaR/CVaR risk & SEC 10-K AI briefs.",
@@ -557,7 +565,7 @@ const DEMOS = [
   {
     name: "Naija News Digest",
     url: "https://news.leyesapps.com",
-    desc: "Automated daily Nigerian news digest with deduplication, multi-LLM summaries, search and RSS.",
+    desc: "Automated daily Nigerian news digest with Gemini semantic-embedding dedup, multi-LLM summaries, live FX & fuel-price strips, email subscribe, search and RSS.",
     state: "up"
   },
   {
@@ -605,7 +613,7 @@ const DEMOS = [
   {
     name: "Catalyst Radar",
     url: "https://radar.leyesapps.com",
-    desc: "US market-wide catalyst scanner (SEC firehose, Form 4 insider buys, wires, S&P 100/400), plain-English Buy/Wait/Avoid verdicts, browser-private Position Sizer, Stage-2 Deep Briefs, paper-trade ledger, and 22-year walk-forward backtest.",
+    desc: "US market-wide catalyst scanner (Cloudflare Worker exact-ET cron, SEC firehose, Form 4 insider buys, wires), stale-feed guard, browser-private Position Sizer & Override Journal, Stage-2 Gemini briefs, paper-trade ledger, and 22-year Signal-Integrity Audit.",
     state: "up"
   },
   {
@@ -619,7 +627,7 @@ const DEMOS = [
 /* ---------- HEADLINE STATS (all verified) ---------- */
 const STATS = [
   { value: "−60.6 pts", label: "Yorùbá WER reduction",        note: "32.0% omniASR vs 92.6% Whisper v3 baseline" },
-  { value: "14",        label: "Live web & mobile apps",      note: "13 public (Web, iOS, Play) + 1 Zero Trust" },
+  { value: "15",        label: "Live web & mobile apps",      note: "14 public (HF, Web, iOS, Play) + 1 Zero Trust" },
   { value: "14,475",    label: "CI-gated exam questions",     note: "1,800 pro certs + 12,675 WAEC/NECO/JAMB" },
   { value: "19",        label: "Active shipped systems",      note: "Plus 11 legacy finance tools consolidated into 1" }
 ];

@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210e">
-<link rel="stylesheet" href="assets/css/resume.css?v=20261210e">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210f">
+<link rel="stylesheet" href="assets/css/resume.css?v=20261210f">
 </head>
 <body class="resume-body">
 
@@ -138,13 +138,15 @@
       <div class="resume-item">
         <div class="resume-item-head">
           <strong>Aso Oke &mdash; Yorùbá ASR &amp; Machine Translation</strong>
-          <span class="resume-tag">Flagship &middot; shipping 13 Dec 2026</span>
+          <span class="resume-tag">Flagship &middot; live preview (launches 13 Dec 2026)</span>
         </div>
-        <p>Evaluated models against pre-registered gates: selected Apache-2.0 <code>omniASR_LLM_1B</code> zero-shot (32.0% WER FLEURS, 31.5% across 20 community speakers, 32.8% women's voices) over an 8-epoch Whisper large-v3 LoRA fine-tune (61.4% WER). Built Unicode NFD diacritic normalizer and 52-entry proper-noun glossary; shipped NLLB-200 3.3B for translation after a fair head-to-head retired my own MADLAD LoRA adapter (41.6 mean chrF, tone marks ignored; 0.84s/1.35s p95 on HF ZeroGPU). Python, PyTorch, PEFT/LoRA, Gradio 5, W&amp;B.</p>
+        <p>Evaluated models against pre-registered gates: selected Apache-2.0 <code>omniASR_LLM_1B</code> zero-shot (32.0% WER FLEURS, 31.5% across 20 community speakers, 32.8% women's voices) over an 8-epoch Whisper large-v3 LoRA fine-tune (61.4% WER). Built Unicode NFD diacritic normalizer and 52-entry proper-noun glossary; shipped NLLB-200 3.3B for translation after a fair head-to-head retired my own MADLAD LoRA adapter (41.6 mean chrF, tone marks ignored; 0.84s/1.35s p95 on HF ZeroGPU). Deployed across two Hugging Face Spaces (ZeroGPU bilingual Gradio app + idle-sleeping T4 speech Space) with 46 mocked tests and published field reports. Python, PyTorch, PEFT/LoRA, Gradio 5, W&amp;B.</p>
         <p class="resume-links">
+          <a href="https://huggingface.co/spaces/donne4real/aso-oke" target="_blank" rel="noopener">huggingface.co/spaces/donne4real/aso-oke</a>
+          <span aria-hidden="true">&middot;</span>
           <a href="https://github.com/donne4real/aso-oke" target="_blank" rel="noopener">github.com/donne4real/aso-oke</a>
           <span aria-hidden="true">&middot;</span>
-          <a href="https://huggingface.co/donne4real/aso-oke-madlad-lora" target="_blank" rel="noopener">huggingface.co/donne4real/aso-oke-madlad-lora</a>
+          <a href="https://huggingface.co/donne4real/aso-oke-madlad-lora" target="_blank" rel="noopener">retired LoRA adapter</a>
         </p>
       </div>
 
@@ -153,7 +155,7 @@
           <strong>Naija News Digest &mdash; Automated Multi-LLM RSS Pipeline</strong>
           <span class="resume-tag">Live &middot; daily CI</span>
         </div>
-        <p>Automated daily Nigerian news pipeline performing RSS ingestion, deduplication, ranking and multi-provider LLM summarization (Claude Haiku + Gemini fallback + 8 providers), publishing static HTML/JSON, search index and RSS via GitHub Actions + pytest to Cloudflare Pages.</p>
+        <p>Automated daily Nigerian news pipeline performing RSS ingestion, two-stage deduplication (word-overlap + Gemini semantic embeddings at 0.83 cosine threshold with silent fallback), relevance scoring, multi-provider LLM summarization (Claude Haiku + Gemini + 8-provider fallback), live FX &amp; fuel-price strips, and Resend email subscribe, publishing static HTML/JSON, search index and RSS via GitHub Actions + pytest to Cloudflare Pages.</p>
         <p class="resume-links">
           <a href="https://github.com/donne4real/naija-news" target="_blank" rel="noopener">github.com/donne4real/naija-news</a>
           <span aria-hidden="true">&middot;</span>
@@ -230,9 +232,9 @@
       <div class="resume-item">
         <div class="resume-item-head">
           <strong>Catalyst Radar &mdash; US Equities Catalyst Scanner, Trading Cockpit &amp; Backtester</strong>
-          <span class="resume-tag">Live &middot; 349 tests</span>
+          <span class="resume-tag">Live &middot; 355 pytest + 6 Node tests</span>
         </div>
-        <p>Market-wide US equities catalyst scanner (~6,000+ issuers) combining an SEC EDGAR EFTS firehose (8-K/Exhibit 99.1, Form 4 open-market insider buys, Schedule 13D activists, dilution alerts), GlobeNewswire/FDA wires, S&amp;P 100/400 news, upstream pre-LLM noise triage, small-cap/biotech liquidity &amp; ATR-relative gap guards, Stage-2 Gemini Deep Catalyst Briefs, a browser-private Position Sizer &amp; Holdings Risk Alert cockpit, and a simulated Paper-Trade Ledger (56 closed trades, +57.3 bps avg net excess vs SPY). Held-out 2020&ndash;2026 walk-forward backtest publishes both the 1-day null (+6.0 bps, p = 0.214) and 5-day selective GBDT abstention result (+30.0 bps net of 10 bps slippage, block-permutation p = 0.031). Python, NumPy, SEC EDGAR, GitHub Actions, Cloudflare Pages, 349 pytest tests.</p>
+        <p>Market-wide US equities catalyst scanner (~6,000+ issuers) combining an SEC EDGAR EFTS firehose (8-K/Ex-99.1, Form 4 insider buys, Schedule 13D activists, dilution alerts), GlobeNewswire/FDA wires, S&amp;P 100/400 news, DST-aware Cloudflare Worker exact-ET cron scheduling, stale-feed banner &amp; CI failure push alerts, static prerendered HTML metrics, Stage-2 Gemini Deep Briefs, pre-registered kill rule &amp; risk caps (<code>TRADING-RULES.md</code>), browser-private Position Sizer &amp; My Actual Trades Override Journal, and Paper-Trade Ledger (56 closed trades, +57.3 bps avg net excess vs SPY). Held-out 2020&ndash;2026 walk-forward backtest &amp; Signal-Integrity Audit publish the 1-day null (+6.0 bps, p = 0.214) alongside 5-day SYS-SELECTIVE (+30.0 bps vs SPY, +22.5 bps beta-adjusted, +15.5 bps vs GICS sector peers, +4.0 bps strict prior-bar; &minus;20d date-shift placebo &minus;7.1 bps, ticker-shuffle &minus;6.7 bps p = 0.025). Python, NumPy, SEC EDGAR, Cloudflare Workers/Pages, GitHub Actions.</p>
         <p class="resume-links">
           <a href="https://radar.leyesapps.com" target="_blank" rel="noopener">radar.leyesapps.com</a>
           <span aria-hidden="true">&middot;</span>
