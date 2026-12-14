@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261210f">
-<link rel="stylesheet" href="../assets/css/notes.css?v=20261210f">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214a">
+<link rel="stylesheet" href="../assets/css/notes.css?v=20261214a">
 </head>
 <body>
 <header class="site-header">
@@ -73,7 +73,8 @@
       Before touching any training loop, I also built a custom <strong>Unicode NFD diacritic normalizer</strong>
       validated against 200 real Yorùbá sentences: in a tonal language, <code>ọ</code> and <code>o</code> or
       <code>ẹ</code> and <code>e</code> change a word's meaning entirely, so sloppy text normalization corrupts
-      both training targets and WER scoring.
+      both training targets and WER scoring. (The WER figures on this page keep the underdots but ignore tone marks, because Yorùbá text is so often
+      written without them. With tone marks counted, errors are higher.)
     </p>
 
     <h2>2. The fine-tune improved 31 points — and still got rejected</h2>
@@ -138,8 +139,8 @@
       <p>
         On the project's own 100 sentences, a blind reader judged <strong>68 of 100</strong> fine for
         this translator — and <strong>89 of 100</strong> for Google Translate. Google is better, so
-        Aso Oke launches on <strong>13 Dec 2026</strong> with a visible quality disclaimer on
-        translation while speech recognition ships at full confidence.
+        Aso Oke <a href="https://huggingface.co/spaces/donne4real/aso-oke" target="_blank" rel="noopener">launched on <strong>13 Dec 2026</strong></a> with a visible quality disclaimer on
+        translation. Speech passed its pre-set bar, measured with tone marks ignored; it still gets about one word in three wrong.
       </p>
     </div>
 

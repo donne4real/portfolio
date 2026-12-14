@@ -19,7 +19,7 @@ const CATEGORIES = [
 
 const FLAGSHIP = {
   title: "Aso Oke",
-  status: "Live preview · Launches 13 Dec 2026",
+  status: "Live since 13 Dec 2026",
   subtitleTech: "Yorùbá ASR & NMT · Two-Space HF architecture (ZeroGPU + T4) · 46 tests · $400 budget",
   subtitlePlain: "Yorùbá speech-to-text & translation · Live on Hugging Face · Built solo on a $400 budget",
   summaryTech: [
@@ -30,21 +30,23 @@ const FLAGSHIP = {
   summaryPlain: [
     "I measured the starting point first, then built against it: a text-cleaning tool that keeps Yorùbá tone marks intact (where <code>ẹ</code> and <code>e</code> are different letters, checked on 200 real sentences), a data pipeline where every source was checked for commercial licence rights before use, and a pass mark written down <em>before</em> any result existed.",
     "The most important outcome is the one that didn't go to plan. I trained the industry-standard speech model myself across eight rounds, and it still got <strong>61.4% of words wrong</strong> — missing the pass mark I'd set. A different open-licence model, used out of the box, reached <strong>32.0%</strong> (and <strong>31.5%</strong> across 20 community speakers; 27.7% on a tiny 6-clip holdout). I shipped it instead of my own fine-tuned model and documented why.",
-    "For translation, I trained my own adapter, measured it against the off-the-shelf models, and threw it away because it barely improved on them. The live bilingual app answers 95% of translation requests in <strong>0.84–1.35 seconds</strong> — inside the bar I set — includes on-screen Yorùbá tone-mark buttons and <strong>46 automated tests</strong>, and runs speech on a dedicated GPU Space that sleeps when idle to stay under budget. A blind reader judged <strong>68 of 100 sentences</strong> fine, against Google's 89 on the same sentences, so the translator launches with an honest, visible disclaimer instead of pretending to be finished."
+    "For translation, I trained my own adapter, measured it against the off-the-shelf models, and threw it away because it barely improved on them. The live bilingual app answers 95% of translation requests in <strong>0.84–1.35 seconds</strong> — inside the bar I set — includes on-screen Yorùbá tone-mark buttons and <strong>46 automated tests</strong>, and runs speech on a dedicated GPU Space that sleeps when idle to stay under budget. A blind reader judged <strong>68 of 100 sentences</strong> fine, against Google's 89 on the same sentences, so the translator launched with an honest, visible disclaimer instead of pretending to be finished."
   ],
   factsTech: [
-    ["32.0% WER", "FLEURS Yorùbá test (817 clips) vs 92.6% Whisper large-v3 baseline (−60.6 pts)"],
+    ["32.0% WER", "FLEURS Yorùbá test (817 clips) vs 92.6% Whisper large-v3 baseline (−60.6 pts). All WERs here ignore tone marks; with tones counted, errors are higher"],
     ["31.5% WER", "All 20 community speakers (60 clips). A separate 2-speaker, 6-clip unseen holdout scored 27.7% — too small to generalise from"],
     ["32.8% WER", "Women's voices (measured separately after finding FLEURS val/test are 100% male)"],
     ["0.84s / 1.35s", "p95 ZeroGPU inference latency (yo→en / en→yo) — inside the 3s gate"],
-    ["41.6 chrF", "Mean chrF, tone marks ignored, on the project's own 100 sentences — Google Translate is still ahead, and the app says so"]
+    ["41.6 chrF", "Mean chrF, tone marks ignored, on the project's own 100 sentences — Google Translate is still ahead, and the app says so"],
+    ["80% / 78%", "Ratings of 4–5 out of 5 (en→yo / yo→en) from 9 Yorùbá speakers on 15 live-app translations — people I know, so a direction, not a verdict"]
   ],
   factsPlain: [
-    ["32.0%", "Words wrong on an 817-clip test set — down 60.6 points from 92.6% for the best prior tool"],
+    ["32.0%", "Words wrong on an 817-clip test set, ignoring tone marks — down 60.6 points from the 92.6% starting point. Counting tone marks, errors are higher"],
     ["31.5%", "Words wrong across 20 community speakers (60 clips); a tiny 6-clip unseen holdout scored 27.7%"],
     ["32.8%", "Words wrong on women's voices — measured separately because the standard benchmark is 100% male"],
     ["0.84s / 1.35s", "Response time for 95% of translation requests (Yorùbá→English / English→Yorùbá) — inside the bar I set"],
-    ["68 of 100", "Sentences a blind reader judged fine — Google Translate scores 89 on the same sentences, so the app says so"]
+    ["68 of 100", "Sentences a blind reader judged fine — Google Translate scores 89 on the same sentences, so the app says so"],
+    ["80% / 78%", "Ratings of \"good\" or better (into Yorùbá / into English) from 9 Yorùbá speakers on 15 translations — people I know, so a direction, not a verdict"]
   ],
   benchmarks: [
     { label: "Whisper large-v3 (zero-shot baseline)", value: 92.6, tone: "bad",  note: "Baseline" },
@@ -67,7 +69,7 @@ const FLAGSHIP = {
     {
       id: "wer",
       label: "Speech WER Gate",
-      kicker: "FLEURS Yorùbá test split · n = 817 clips",
+      kicker: "FLEURS Yorùbá test split · n = 817 clips · tone marks ignored",
       summary: "An 8-epoch Whisper LoRA cut errors by 31.2 pts yet still missed the pre-registered ship gate — so zero-shot omniASR_LLM_1B (Apache 2.0) shipped instead.",
       cards: [
         { tag: "Baseline",    tone: "bad",  title: "Whisper large-v3",        metric: "92.6% WER", note: "Zero-shot off-the-shelf — functionally unusable on Yorùbá." },
@@ -530,7 +532,7 @@ const DEMOS = [
   {
     name: "Aso Oke (Yorùbá ASR & Translation)",
     url: "https://huggingface.co/spaces/donne4real/aso-oke",
-    desc: "Free Yorùbá speech-to-text (omniASR 32.0% WER) and Yorùbá↔English translation (NLLB-200 3.3B + 52-name glossary) on Hugging Face ZeroGPU + T4.",
+    desc: "Free Yorùbá speech-to-text (omniASR 32.0% WER, tone marks ignored) and Yorùbá↔English translation (NLLB-200 3.3B + 52-name glossary) on Hugging Face ZeroGPU + T4.",
     state: "up"
   },
   {
